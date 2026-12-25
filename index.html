@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Sheet Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121932;
+      --panel-2: #182242;
+      --text: #eef2ff;
+      --muted: #9aa7d1;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #1b2550, var(--bg) 55%);
+      color: var(--text);
+      padding: 16px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .title h1 { margin: 0; font-size: 1.15rem; }
+    .status { font-size: 0.8rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select, button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b18;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); }
+    .kpi-val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .table-wrap {
+      overflow: auto;
+      max-height: 360px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { position: sticky; top: 0; background: var(--panel-2); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">
+      <h1>Realtime Sheet Dashboard</h1>
+      <div class="status" id="status">Fetching data...</div>
+    </div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search rows..." />
+      <select id="groupCol"></select>
+      <select id="metricCol"></select>
+      <select id="refreshSec">
+        <option value="0">Manual refresh</option>
+        <option value="15">Every 15s</option>
+        <option value="30" selected>Every 30s</option>
+        <option value="60">Every 60s</option>
+      </select>
+      <button id="refreshBtn">Refresh Now</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="charts">
+    <div class="card"><canvas id="barChart"></canvas></div>
+    <div class="card"><canvas id="doughnutChart"></canvas></div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="dataTable"></table>
+  </div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6yC_ZjY8fGsUFs5F-IBJ-2m-oG36DgIWFPStuO-aZuvD6t9K_ENVgfCt9GvCMOmvOls2O-G3MnyEf/pub?gid=331063758&single=true&output=csv";
+
+    let rawRows = [];
+    let headers = [];
+    let numericCols = [];
+    let sortState = { col: null, asc: true };
+    let barChart, doughnutChart;
+    let timer = null;
+
+    const toNum = (v) => {
+      if (v === null || v === undefined) return NaN;
+      const cleaned = String(v).replace(/[^0-9.-]+/g, "");
+      return cleaned === "" ? NaN : Number(cleaned);
+    };
+
+    async function fetchSheet() {
+      const statusEl = document.getElementById("status");
+      statusEl.textContent = "Syncing live CSV...";
+      const url = `${CSV_URL}&_t=${Date.now()}`;
+
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+
+        const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true });
+        rawRows = parsed.data || [];
+        headers = parsed.meta.fields || [];
+
+        numericCols = headers.filter((h) => {
+          const vals = rawRows.slice(0, 50).map((r) => toNum(r[h])).filter((n) => !Number.isNaN(n));
+          return vals.length > 0;
+        });
+
+        populateSelectors();
+        renderAll();
+        statusEl.textContent = `Live • ${rawRows.length} rows • Updated ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        statusEl.textContent = `Fetch error (check CORS / publish settings): ${err.message}`;
+      }
+    }
+
+    function populateSelectors() {
+      const groupSel = document.getElementById("groupCol");
+      const metricSel = document.getElementById("metricCol");
+      const prevGroup = groupSel.value;
+      const prevMetric = metricSel.value;
+
+      groupSel.innerHTML = headers.map((h) => `<option value="${h}">${h}</option>`).join("");
+      metricSel.innerHTML = numericCols.length
+        ? numericCols.map((h) => `<option value="${h}">${h}</option>`).join("")
+        : `<option value="">Count of rows</option>`;
+
+      if (headers.includes(prevGroup)) groupSel.value = prevGroup;
+      if (numericCols.includes(prevMetric)) metricSel.value = prevMetric;
+    }
+
+    function getFilteredRows() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      let rows = !q
+        ? [...rawRows]
+        : rawRows.filter((r) => headers.some((h) => String(r[h] ?? "").toLowerCase().includes(q)));
+
+      if (sortState.col) {
+        const col = sortState.col;
+        rows.sort((a, b) => {
+          const na = toNum(a[col]), nb = toNum(b[col]);
+          const cmp = (!Number.isNaN(na) && !Number.isNaN(nb))
+            ? na - nb
+            : String(a[col] ?? "").localeCompare(String(b[col] ?? ""));
+          return sortState.asc ? cmp : -cmp;
+        });
+      }
+      return rows;
+    }
+
+    function renderAll() {
+      const rows = getFilteredRows();
+      renderKPIs(rows);
+      renderCharts(rows);
+      renderTable(rows);
+    }
+
+    function renderKPIs(rows) {
+      const kpiEl = document.getElementById("kpis");
+      const cards = [
+        { label: "Total Rows", val: rows.length.toLocaleString() },
+        { label: "Columns", val: headers.length }
+      ];
+
+      numericCols.slice(0, 3).forEach((col) => {
+        const sum = rows.reduce((acc, r) => acc + (Number.isNaN(toNum(r[col])) ? 0 : toNum(r[col])), 0);
+        cards.push({ label: `Sum · ${col}`, val: sum.toLocaleString(undefined, { maximumFractionDigits: 2 }) });
+      });
+
+      kpiEl.innerHTML = cards
+        .map((c) => `<div class="card"><div class="kpi-label">${c.label}</div><div class="kpi-val">${c.val}</div></div>`)
+        .join("");
+    }
+
+    function renderCharts(rows) {
+      const groupCol = document.getElementById("groupCol").value || headers[0];
+      const metricCol = document.getElementById("metricCol").value;
+      const map = new Map();
+
+      rows.forEach((r) => {
+        const key = String(r[groupCol] ?? "Unspecified") || "Unspecified";
+        const inc = metricCol ? (Number.isNaN(toNum(r[metricCol])) ? 0 : toNum(r[metricCol])) : 1;
+        map.set(key, (map.get(key) || 0) + inc);
+      });
+
+      const entries = [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+      const labels = entries.map((e) => e[0]);
+      const values = entries.map((e) => e[1]);
+
+      if (barChart) barChart.destroy();
+      if (doughnutChart) doughnutChart.destroy();
+
+      barChart = new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: { labels, datasets: [{ label: metricCol || "Count", data: values, borderRadius: 6 }] },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+
+      doughnutChart = new Chart(document.getElementById("doughnutChart"), {
+        type: "doughnut",
+        data: { labels, datasets: [{ data: values }] },
+        options: { responsive: true }
+      });
+    }
+
+    function renderTable(rows) {
+      const table = document.getElementById("dataTable");
+      const thead = `<thead><tr>${headers.map((h) => `<th data-col="${h}">${h}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody>${rows.slice(0, 200).map((r) =>
+        `<tr>${headers.map((h) => `<td>${r[h] ?? ""}</td>`).join("")}</tr>`
+      ).join("")}</tbody>`;
+      table.innerHTML = thead + tbody;
+
+      table.querySelectorAll("th").forEach((th) => {
+        th.onclick = () => {
+          const col = th.dataset.col;
+          sortState = { col, asc: sortState.col === col ? !sortState.asc : true };
+          renderAll();
+        };
+      });
+    }
+
+    function setupTimer() {
+      if (timer) clearInterval(timer);
+      const sec = Number(document.getElementById("refreshSec").value);
+      if (sec > 0) timer = setInterval(fetchSheet, sec * 1000);
+    }
+
+    document.getElementById("refreshBtn").onclick = fetchSheet;
+    document.getElementById("search").oninput = renderAll;
+    document.getElementById("groupCol").onchange = () => renderCharts(getFilteredRows());
+    document.getElementById("metricCol").onchange = renderAll;
+    document.getElementById("refreshSec").onchange = setupTimer;
+
+    fetchSheet();
+    setupTimer();
+  </script>
+</body>
+</html>
