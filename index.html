@@ -16,10 +16,6 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
-      --accent-blue: #0284c7;
-      --accent-teal: #0d9488;
-      --accent-amber: #d97706;
-      --accent-rose: #e11d48;
       --radius: 16px;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
     }
@@ -319,14 +315,8 @@
     <!-- Filter Panel -->
     <section class="card filter-card">
       <div class="filter-grid">
-        <div class="field">
-          <label for="fromDate">From Date</label>
-          <input type="date" id="fromDate" />
-        </div>
-        <div class="field">
-          <label for="toDate">To Date</label>
-          <input type="date" id="toDate" />
-        </div>
+        <div class="field"><label for="fromDate">From Date</label><input type="date" id="fromDate" /></div>
+        <div class="field"><label for="toDate">To Date</label><input type="date" id="toDate" /></div>
         <div class="field" id="ms-branch"></div>
         <div class="field" id="ms-zone"></div>
         <div class="field" id="ms-retailMgr"></div>
@@ -351,42 +341,17 @@
 
     <!-- KPIs -->
     <section class="kpis">
-      <div class="card kpi">
-        <div class="kpi-title">Gross sales value</div>
-        <div class="kpi-value" id="kpiTotal">₹0</div>
-        <div class="kpi-sub">Value including tax</div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-title">Taxable sales</div>
-        <div class="kpi-value" id="kpiTaxable">₹0</div>
-        <div class="kpi-sub">Before tax</div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-title">Units sold</div>
-        <div class="kpi-value" id="kpiQty">0</div>
-        <div class="kpi-sub">Total quantity</div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-title">Invoices</div>
-        <div class="kpi-value" id="kpiInv">0</div>
-        <div class="kpi-sub">Unique invoices in selection</div>
-      </div>
+      <div class="card kpi"><div class="kpi-title">Gross sales value</div><div class="kpi-value" id="kpiTotal">₹0</div><div class="kpi-sub">Value including tax</div></div>
+      <div class="card kpi"><div class="kpi-title">Taxable sales</div><div class="kpi-value" id="kpiTaxable">₹0</div><div class="kpi-sub">Before tax</div></div>
+      <div class="card kpi"><div class="kpi-title">Units sold</div><div class="kpi-value" id="kpiQty">0</div><div class="kpi-sub">Total quantity</div></div>
+      <div class="card kpi"><div class="kpi-title">Invoices</div><div class="kpi-value" id="kpiInv">0</div><div class="kpi-sub">Unique invoices in selection</div></div>
     </section>
 
     <!-- Charts -->
     <section class="charts">
-      <div class="card chart-card">
-        <div class="chart-head"><h3>Sales trend</h3><span>By invoice date / label</span></div>
-        <div class="chart-box"><canvas id="trendChart"></canvas></div>
-      </div>
-      <div class="card chart-card">
-        <div class="chart-head"><h3>Top stores</h3><span>By sales value</span></div>
-        <div class="chart-box"><canvas id="branchChart"></canvas></div>
-      </div>
-      <div class="card chart-card">
-        <div class="chart-head"><h3>Sales by brand</h3><span>Top 8 brands</span></div>
-        <div class="chart-box"><canvas id="brandChart"></canvas></div>
-      </div>
+      <div class="card chart-card"><div class="chart-head"><h3>Sales trend</h3><span>By invoice date / label</span></div><div class="chart-box"><canvas id="trendChart"></canvas></div></div>
+      <div class="card chart-card"><div class="chart-head"><h3>Top stores</h3><span>By sales value</span></div><div class="chart-box"><canvas id="branchChart"></canvas></div></div>
+      <div class="card chart-card"><div class="chart-head"><h3>Sales by brand</h3><span>Top 8 brands</span></div><div class="chart-box"><canvas id="brandChart"></canvas></div></div>
     </section>
 
     <!-- Sales Table -->
@@ -414,6 +379,8 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbw372K--lfWTIPqTFZfV0BtwvoqUV-nYZj9AHIBlcK1hpHnbjZi_ceb3Erzd1tdT9BI/exec';
     const FRANCHISE_API_URL = 'https://script.googleusercontent.com/a/macros/valueplusretail.com/echo?user_content_key=AYwcFurCAtA9WsKHVLL5hYUZDwB8WpEr56MEqxxlnOyrDvZbC3JMnizlY2A7n7Sv83VXq5IlKQVN1lx17hTQpSSeeNBPV19onhBXx-4nIrOwpi7_KebWdc2JnJSoUfi2_DfRM8VfwK8PrcZnW0JYH9CcD6uIK4_4AVkqmNl0JnDu6YRD_oJfhpU1QN6H3RnA_-Ub4LBNPQAh1gqt-hmabueONijkkHzbgOiPuxzzWKQnnZlvg4o3aYz-Nh9STXTT7MvrvEjD7aVHqDaI4TYNv-gdsQEglUYd1RHObOyLd7y0m6RC3ggGpoAwcnIk5je7Gyfi8c0tiSG7doDqoZPtXf4&lib=Mx0eVNh-g_LEE09_a18Rs0dftRaKOJe7L';
+    const CACHE_KEY = 'sales_live_dashboard_cache_v1';
+    const TABLE_PREVIEW_LIMIT = 250;
 
     const ALL_HEADERS = [
       '#', 'InvNo', 'InvDate', 'Branch', 'BranchName', 'Customer Group', 'Cus_Code', 'Cus_Name',
@@ -447,38 +414,41 @@
     let showAllCols = false;
     let sortState = { key: 'InvDate', dir: 'desc' };
     let charts = {};
+    let renderRaf = 0;
+    let searchTimer = 0;
 
     const multiFilters = {
-      branch: { containerId: 'ms-branch', label: 'Store / BranchName', allText: 'All stores', field: 'BranchName', source: 'sales', selected: new Set(), options: [] },
-      zone: { containerId: 'ms-zone', label: 'Zone', allText: 'All zones', field: 'Zone', source: 'relation', selected: new Set(), options: [] },
-      retailMgr: { containerId: 'ms-retailMgr', label: 'Retail Manager', allText: 'All retail managers', field: 'RetailManager', source: 'relation', selected: new Set(), options: [] },
-      storeMgr: { containerId: 'ms-storeMgr', label: 'Store Manager', allText: 'All store managers', field: 'StoreManager', source: 'relation', selected: new Set(), options: [] },
-      sales: { containerId: 'ms-sales', label: 'Sales Employee', allText: 'All employees', field: 'Sales Employee Name', source: 'sales', selected: new Set(), options: [] },
-      brand: { containerId: 'ms-brand', label: 'Brand', allText: 'All brands', field: 'Brand', source: 'sales', selected: new Set(), options: [] },
-      itemGroup: { containerId: 'ms-itemGroup', label: 'Item Group', allText: 'All item groups', field: 'Item_Group', source: 'sales', selected: new Set(), options: [] },
-      prodDesc: { containerId: 'ms-prodDesc', label: 'ProdDesc', allText: 'All ProdDesc', field: 'ProdDesc', source: 'sales', selected: new Set(), options: [] },
-      charDesc: { containerId: 'ms-charDesc', label: 'CharDesc', allText: 'All CharDesc', field: 'CharDesc', source: 'sales', selected: new Set(), options: [] },
-      eol: { containerId: 'ms-eol', label: 'EOL', allText: 'All EOL', field: 'EOL', source: 'sales', selected: new Set(), options: [] }
+      branch: { containerId: 'ms-branch', label: 'Store / BranchName', allText: 'All stores', field: 'BranchName', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] },
+      zone: { containerId: 'ms-zone', label: 'Zone', allText: 'All zones', field: 'Zone', source: 'relation', selected: new Set(), selectedNorm: new Set(), options: [] },
+      retailMgr: { containerId: 'ms-retailMgr', label: 'Retail Manager', allText: 'All retail managers', field: 'RetailManager', source: 'relation', selected: new Set(), selectedNorm: new Set(), options: [] },
+      storeMgr: { containerId: 'ms-storeMgr', label: 'Store Manager', allText: 'All store managers', field: 'StoreManager', source: 'relation', selected: new Set(), selectedNorm: new Set(), options: [] },
+      sales: { containerId: 'ms-sales', label: 'Sales Employee', allText: 'All employees', field: 'Sales Employee Name', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] },
+      brand: { containerId: 'ms-brand', label: 'Brand', allText: 'All brands', field: 'Brand', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] },
+      itemGroup: { containerId: 'ms-itemGroup', label: 'Item Group', allText: 'All item groups', field: 'Item_Group', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] },
+      prodDesc: { containerId: 'ms-prodDesc', label: 'ProdDesc', allText: 'All ProdDesc', field: 'ProdDesc', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] },
+      charDesc: { containerId: 'ms-charDesc', label: 'CharDesc', allText: 'All CharDesc', field: 'CharDesc', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] },
+      eol: { containerId: 'ms-eol', label: 'EOL', allText: 'All EOL', field: 'EOL', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] }
     };
 
     const fmtNum = n => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(n || 0));
     const fmtINR = n => '₹' + fmtNum(n);
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     const normKey = v => String(v ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const cleanOpt = v => String(v ?? '').replace(/\s+/g, ' ').trim();
-
     const toNum = v => {
       if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
       const n = parseFloat(String(v ?? '').replace(/[^0-9.-]/g, ''));
       return Number.isFinite(n) ? n : 0;
     };
 
+    function setSelected(cfg, vals) {
+      cfg.selected = new Set(vals);
+      cfg.selectedNorm = new Set([...cfg.selected].map(normKey));
+    }
+
     function tableToObjects(arr2d) {
       if (!Array.isArray(arr2d) || arr2d.length < 2 || !Array.isArray(arr2d[0])) return [];
-      const headers = arr2d[0].map(h => cleanOpt(h));
+      const headers = arr2d[0].map(cleanOpt);
       return arr2d.slice(1).map(row => {
         const obj = {};
         headers.forEach((h, i) => { if (h) obj[h] = row[i] ?? ''; });
@@ -487,10 +457,7 @@
     }
 
     function extractRows(payload) {
-      if (Array.isArray(payload)) {
-        if (payload.length && Array.isArray(payload[0])) return tableToObjects(payload);
-        return payload;
-      }
+      if (Array.isArray(payload)) return (payload.length && Array.isArray(payload[0])) ? tableToObjects(payload) : payload;
       if (!payload || typeof payload !== 'object') return [];
       if (Array.isArray(payload.headers) && Array.isArray(payload.rows) && payload.rows.length && Array.isArray(payload.rows[0])) {
         return payload.rows.map(row => {
@@ -521,24 +488,14 @@
       return '';
     }
 
-    function pickStoreKey(raw) {
-      return getLooseField(raw, [
-        'FRANCHISES/STORE NAME', 'FRANCHISE/STORE NAME', 'Franchises/Store Name',
-        'FRANCHISES', 'STORE NAME', 'BranchName', 'Branch'
-      ]);
-    }
-
     function normalizeRow(raw, idx) {
       if (Array.isArray(raw)) {
         const obj = {};
         ALL_HEADERS.forEach((h, i) => obj[h] = raw[i] ?? '');
         raw = obj;
       }
-      const get = (h, extra = []) => {
-        if (raw[h] !== undefined && cleanOpt(raw[h]) !== '') return cleanOpt(raw[h]);
-        return getLooseField(raw, [h, ...extra]);
-      };
-      return {
+      const get = (h, extra = []) => (raw[h] !== undefined && cleanOpt(raw[h]) !== '') ? cleanOpt(raw[h]) : getLooseField(raw, [h, ...extra]);
+      const row = {
         '#': raw['#'] ?? (idx + 1),
         'InvNo': get('InvNo', ['Invoice', 'Inv No']),
         'InvDate': String(get('InvDate', ['Date', 'Inv Date'])).slice(0, 10),
@@ -562,37 +519,69 @@
         'Type': get('Type'),
         'Sales Employee Name': get('Sales Employee Name', ['Sales Employee', 'Employee'])
       };
+      row._branchNorm = normKey(row.BranchName);
+      row._search = ALL_HEADERS.map(h => row[h]).join(' ').toLowerCase();
+      return row;
     }
 
     function buildFranchiseIndex(rawList) {
       franchiseMap = new Map();
       rawList.forEach((raw) => {
         const obj = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? { ...raw } : { 'FRANCHISES/STORE NAME': String(raw ?? '') };
-        const storeName = pickStoreKey(obj);
+        const storeName = getLooseField(obj, ['FRANCHISES/STORE NAME', 'FRANCHISE/STORE NAME', 'Franchises/Store Name', 'FRANCHISES', 'STORE NAME', 'BranchName', 'Branch']);
         if (!storeName) return;
         const key = normKey(storeName);
         if (franchiseMap.has(key)) return;
         franchiseMap.set(key, {
-          ...obj,
           'FRANCHISES/STORE NAME': storeName,
           Zone: getLooseField(obj, ['BRANCH', 'Zone', 'Region']),
           RetailManager: getLooseField(obj, ['Retail . Manager', 'Retail. Manager', 'Retail Manager', 'Retail_Manager']),
           StoreManager: getLooseField(obj, ['STORE MANAGER / FRANCHISES OWNER', 'STORE MANAGER', 'FRANCHISES OWNER', 'Store Manager'])
         });
       });
+      attachRelationsToRows();
     }
 
-    function getLinkedFranchise(branchName) {
-      const k = normKey(branchName);
-      return k ? (franchiseMap.get(k) || null) : null;
+    function attachRelationsToRows() {
+      allRows.forEach(r => {
+        const linked = r._branchNorm ? (franchiseMap.get(r._branchNorm) || null) : null;
+        r._rel = linked;
+        r._zone = linked ? cleanOpt(linked.Zone) : '';
+        r._retailMgr = linked ? cleanOpt(linked.RetailManager) : '';
+        r._storeMgr = linked ? cleanOpt(linked.StoreManager) : '';
+        r._searchFull = linked ? (r._search + ' ' + r._zone + ' ' + r._retailMgr + ' ' + r._storeMgr).toLowerCase() : r._search;
+        r._norm = {
+          BranchName: normKey(r.BranchName),
+          Zone: normKey(r._zone),
+          RetailManager: normKey(r._retailMgr),
+          StoreManager: normKey(r._storeMgr),
+          'Sales Employee Name': normKey(r['Sales Employee Name']),
+          Brand: normKey(r.Brand),
+          Item_Group: normKey(r.Item_Group),
+          ProdDesc: normKey(r.ProdDesc),
+          CharDesc: normKey(r.CharDesc),
+          EOL: normKey(r.EOL)
+        };
+      });
     }
 
-    function getFilterFieldValue(row, cfg) {
-      if (cfg.source === 'relation') {
-        const linked = getLinkedFranchise(row.BranchName);
-        return cleanOpt(linked?.[cfg.field] ?? '');
-      }
-      return cleanOpt(row[cfg.field] ?? '');
+    function getFilterNormValue(row, cfg) {
+      return row._norm?.[cfg.field] ?? normKey(cfg.source === 'relation' ? row._rel?.[cfg.field] : row[cfg.field]);
+    }
+
+    function getFilterDisplayValue(row, cfg) {
+      if (cfg.field === 'Zone') return row._zone || '';
+      if (cfg.field === 'RetailManager') return row._retailMgr || '';
+      if (cfg.field === 'StoreManager') return row._storeMgr || '';
+      return row[cfg.field] || '';
+    }
+
+    function scheduleUpdate(rebuildOptions = true) {
+      if (renderRaf) cancelAnimationFrame(renderRaf);
+      renderRaf = requestAnimationFrame(() => {
+        if (rebuildOptions) syncCascadingFilters();
+        render();
+      });
     }
 
     function initMultiSelects() {
@@ -637,35 +626,31 @@
 
         host.querySelector('.ms-all').addEventListener('click', () => {
           const q = search.value.trim().toLowerCase();
-          cfg.options.filter(v => v.toLowerCase().includes(q)).forEach(v => cfg.selected.add(v));
-          syncCascadingFilters();
-          renderMultiOptions(key);
-          render();
+          const next = new Set(cfg.selected);
+          cfg.options.filter(v => v.toLowerCase().includes(q)).forEach(v => next.add(v));
+          setSelected(cfg, next);
+          scheduleUpdate(true);
         });
 
         host.querySelector('.ms-clear').addEventListener('click', () => {
           cfg.selected.clear();
-          syncCascadingFilters();
-          renderMultiOptions(key);
-          render();
+          cfg.selectedNorm.clear();
+          scheduleUpdate(true);
         });
 
         list.addEventListener('change', (e) => {
           const cb = e.target.closest('input[type="checkbox"]');
           if (!cb) return;
           const val = cb.dataset.val;
-          if (cb.checked) cfg.selected.add(val);
-          else cfg.selected.delete(val);
-          syncCascadingFilters();
-          renderMultiOptions(key);
-          render();
+          const nk = normKey(val);
+          if (cb.checked) { cfg.selected.add(val); cfg.selectedNorm.add(nk); }
+          else { cfg.selected.delete(val); cfg.selectedNorm.delete(nk); }
+          scheduleUpdate(true);
         });
       });
 
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('.ms')) {
-          document.querySelectorAll('.ms.open').forEach(el => el.classList.remove('open'));
-        }
+        if (!e.target.closest('.ms')) document.querySelectorAll('.ms.open').forEach(el => el.classList.remove('open'));
       });
     }
 
@@ -673,7 +658,7 @@
       const cfg = multiFilters[key];
       const host = document.getElementById(cfg.containerId);
       const q = host.querySelector('.ms-search').value.trim().toLowerCase();
-      const filtered = (cfg.options || []).map(cleanOpt).filter(v => v && v.toLowerCase().includes(q));
+      const filtered = (cfg.options || []).filter(v => v && v.toLowerCase().includes(q));
       const listEl = host.querySelector('.ms-list');
 
       if (!filtered.length) {
@@ -683,7 +668,7 @@
 
       const frag = document.createDocumentFragment();
       filtered.forEach(v => {
-        const checked = [...cfg.selected].some(s => normKey(s) === normKey(v));
+        const checked = cfg.selectedNorm.has(normKey(v));
         const lbl = document.createElement('label');
         lbl.className = 'ms-item' + (checked ? ' is-checked' : '');
         lbl.title = v;
@@ -723,12 +708,6 @@
       }
     }
 
-    function getRowSearchHaystack(r) {
-      const linked = getLinkedFranchise(r.BranchName);
-      const linkedText = linked ? [linked.Zone, linked.RetailManager, linked.StoreManager, ...Object.values(linked)].join(' ') : '';
-      return (ALL_HEADERS.map(h => r[h]).join(' ') + ' ' + linkedText).toLowerCase();
-    }
-
     function syncCascadingFilters() {
       const from = document.getElementById('fromDate').value;
       const to = document.getElementById('toDate').value;
@@ -737,33 +716,35 @@
       const baseRows = allRows.filter(r => {
         if (from && r.InvDate < from) return false;
         if (to && r.InvDate > to) return false;
-        if (q && !getRowSearchHaystack(r).includes(q)) return false;
+        if (q && !(r._searchFull || r._search).includes(q)) return false;
         return true;
       });
 
+      const activeEntries = Object.entries(multiFilters).filter(([, c]) => c.selectedNorm.size > 0);
+
       Object.entries(multiFilters).forEach(([key, cfg]) => {
-        const scopedRows = baseRows.filter(r => {
-          return Object.entries(multiFilters).every(([otherKey, otherCfg]) => {
-            if (otherKey === key || otherCfg.selected.size === 0) return true;
-            const rowVal = normKey(getFilterFieldValue(r, otherCfg));
-            return [...otherCfg.selected].some(s => normKey(s) === rowVal);
-          });
-        });
-
+        const otherActive = activeEntries.filter(([k]) => k !== key);
         const seen = new Map();
-        scopedRows.forEach(r => {
-          const rawVal = getFilterFieldValue(r, cfg);
-          const k = normKey(rawVal);
-          if (k && !seen.has(k)) seen.set(k, rawVal);
-        });
-        const vals = [...seen.values()].sort((a, b) => a.localeCompare(b));
 
+        for (let i = 0; i < baseRows.length; i++) {
+          const r = baseRows[i];
+          let ok = true;
+          for (let j = 0; j < otherActive.length; j++) {
+            const [, otherCfg] = otherActive[j];
+            if (!otherCfg.selectedNorm.has(getFilterNormValue(r, otherCfg))) { ok = false; break; }
+          }
+          if (!ok) continue;
+          const nk = getFilterNormValue(r, cfg);
+          if (nk && !seen.has(nk)) seen.set(nk, getFilterDisplayValue(r, cfg));
+        }
+
+        const vals = [...seen.values()].sort((a, b) => a.localeCompare(b));
         cfg.options = vals;
-        cfg.selected = new Set([...cfg.selected].filter(v => seen.has(normKey(v))));
+        const kept = [...cfg.selected].filter(v => seen.has(normKey(v)));
+        setSelected(cfg, kept);
         updateMultiButton(key);
 
-        const openMenu = document.querySelector(`.ms[data-ms="${key}"].open`);
-        if (openMenu) renderMultiOptions(key);
+        if (document.querySelector(`.ms[data-ms="${key}"].open`)) renderMultiOptions(key);
       });
     }
 
@@ -780,8 +761,8 @@
         btn.addEventListener('click', () => {
           const cfg = multiFilters[btn.dataset.key];
           cfg.selected.delete(btn.dataset.val);
-          syncCascadingFilters();
-          render();
+          cfg.selectedNorm.delete(normKey(btn.dataset.val));
+          scheduleUpdate(true);
         });
       });
     }
@@ -790,71 +771,82 @@
       const from = document.getElementById('fromDate').value;
       const to = document.getElementById('toDate').value;
       const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const active = Object.values(multiFilters).filter(c => c.selectedNorm.size > 0);
 
-      return allRows.filter(r => {
-        if (from && r.InvDate < from) return false;
-        if (to && r.InvDate > to) return false;
-        for (const cfg of Object.values(multiFilters)) {
-          if (cfg.selected.size) {
-            const rowVal = normKey(getFilterFieldValue(r, cfg));
-            if (![...cfg.selected].some(s => normKey(s) === rowVal)) return false;
-          }
+      const out = [];
+      for (let i = 0; i < allRows.length; i++) {
+        const r = allRows[i];
+        if (from && r.InvDate < from) continue;
+        if (to && r.InvDate > to) continue;
+        if (q && !(r._searchFull || r._search).includes(q)) continue;
+        let ok = true;
+        for (let j = 0; j < active.length; j++) {
+          if (!active[j].selectedNorm.has(getFilterNormValue(r, active[j]))) { ok = false; break; }
         }
-        if (q && !getRowSearchHaystack(r).includes(q)) return false;
-        return true;
-      });
+        if (ok) out.push(r);
+      }
+      return out;
     }
 
     function sumBy(rows, key) {
       const map = new Map();
-      rows.forEach(r => {
-        const k = String(r[key] || 'Unknown').trim();
-        map.set(k, (map.get(k) || 0) + (r['Total Value'] || 0));
-      });
+      for (let i = 0; i < rows.length; i++) {
+        const k = String(rows[i][key] || 'Unknown').trim();
+        map.set(k, (map.get(k) || 0) + (rows[i]['Total Value'] || 0));
+      }
       return [...map.entries()].sort((a, b) => b[1] - a[1]);
     }
 
     function upsertTrendChart(labels, data) {
-      if (charts.trend) charts.trend.destroy();
-      const ctx = document.getElementById('trendChart').getContext('2d');
-      const grad = ctx.createLinearGradient(0, 0, 0, 240);
-      grad.addColorStop(0, 'rgba(79, 70, 229, 0.28)');
-      grad.addColorStop(1, 'rgba(6, 182, 212, 0.02)');
-
-      charts.trend = new Chart(ctx, {
-        type: 'line',
-        data: { labels, datasets: [{ data, borderColor: '#4f46e5', backgroundColor: grad, fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 2.5, pointHoverRadius: 5, pointBackgroundColor: '#0284c7' }] },
-        options: {
-          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, font: { size: 10 } } },
-            y: { grid: { color: '#eef2ff' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
+      if (!charts.trend) {
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, 240);
+        grad.addColorStop(0, 'rgba(79, 70, 229, 0.28)');
+        grad.addColorStop(1, 'rgba(6, 182, 212, 0.02)');
+        charts.trend = new Chart(ctx, {
+          type: 'line',
+          data: { labels, datasets: [{ data, borderColor: '#4f46e5', backgroundColor: grad, fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 2, pointHoverRadius: 5, pointBackgroundColor: '#0284c7' }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, font: { size: 10 } } },
+              y: { grid: { color: '#eef2ff' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
+            }
           }
-        }
-      });
+        });
+        return;
+      }
+      charts.trend.data.labels = labels;
+      charts.trend.data.datasets[0].data = data;
+      charts.trend.update('none');
     }
 
     function upsertBarChart(id, labels, data, palette) {
-      if (charts[id]) charts[id].destroy();
       const colors = labels.map((_, i) => palette[i % palette.length]);
-      charts[id] = new Chart(document.getElementById(id), {
-        type: 'bar',
-        data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 7, maxBarThickness: 38 }] },
-        options: {
-          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { display: false }, ticks: { maxRotation: 40, minRotation: 30, font: { size: 10 } } },
-            y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
+      if (!charts[id]) {
+        charts[id] = new Chart(document.getElementById(id), {
+          type: 'bar',
+          data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 7, maxBarThickness: 38 }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { maxRotation: 40, minRotation: 30, font: { size: 10 } } },
+              y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
+            }
           }
-        }
-      });
+        });
+        return;
+      }
+      charts[id].data.labels = labels;
+      charts[id].data.datasets[0].data = data;
+      charts[id].data.datasets[0].backgroundColor = colors;
+      charts[id].update('none');
     }
 
     function getRowColValue(row, key) {
-      if (key.startsWith('rel:')) {
-        const linked = getLinkedFranchise(row.BranchName);
-        return linked?.[key.slice(4)] ?? '-';
-      }
+      if (key === 'rel:Zone') return row._zone || '-';
+      if (key === 'rel:RetailManager') return row._retailMgr || '-';
+      if (key === 'rel:StoreManager') return row._storeMgr || '-';
       return row[key];
     }
 
@@ -902,7 +894,8 @@
       });
 
       const sorted = getSortedRows(rows);
-      document.getElementById('tbody').innerHTML = sorted.map(r => `
+      const preview = sorted.slice(0, TABLE_PREVIEW_LIMIT);
+      document.getElementById('tbody').innerHTML = preview.map(r => `
         <tr>${cols.map(c => {
           const raw = getRowColValue(r, c.key);
           let text = raw;
@@ -912,7 +905,9 @@
         }).join('')}</tr>
       `).join('');
 
-      document.getElementById('tableSub').textContent = `All matching rows (${fmtNum(rows.length)})`;
+      document.getElementById('tableSub').textContent = rows.length > TABLE_PREVIEW_LIMIT
+        ? `Showing top ${fmtNum(TABLE_PREVIEW_LIMIT)} of ${fmtNum(rows.length)} matching rows (Export CSV includes all)`
+        : `All matching rows (${fmtNum(rows.length)})`;
       document.getElementById('toggleColsBtn').textContent = showAllCols ? `Compact view (${BASE_COMPACT_COLS.length} cols)` : `Show all ${getAllCols().length} cols`;
     }
 
@@ -920,15 +915,20 @@
       renderChips();
       currentFiltered = getFilteredRows();
 
-      const total = currentFiltered.reduce((s, r) => s + r['Total Value'], 0);
-      const taxable = currentFiltered.reduce((s, r) => s + r['Taxable Value'], 0);
-      const qty = currentFiltered.reduce((s, r) => s + r.Quantity, 0);
-      const uniqueInv = new Set(currentFiltered.map(r => String(r.InvNo || '').trim()).filter(Boolean)).size;
+      let total = 0, taxable = 0, qty = 0;
+      const invSet = new Set();
+      for (let i = 0; i < currentFiltered.length; i++) {
+        const r = currentFiltered[i];
+        total += r['Total Value'];
+        taxable += r['Taxable Value'];
+        qty += r.Quantity;
+        if (r.InvNo) invSet.add(r.InvNo);
+      }
 
       document.getElementById('kpiTotal').textContent = fmtINR(total);
       document.getElementById('kpiTaxable').textContent = fmtINR(taxable);
       document.getElementById('kpiQty').textContent = fmtNum(qty);
-      document.getElementById('kpiInv').textContent = fmtNum(uniqueInv);
+      document.getElementById('kpiInv').textContent = fmtNum(invSet.size);
 
       const trend = [...sumBy(currentFiltered, 'InvDate')].sort((a, b) => a[0].localeCompare(b[0]));
       upsertTrendChart(trend.map(x => x[0]), trend.map(x => x[1]));
@@ -944,14 +944,14 @@
 
     function exportCsv() {
       const rows = getSortedRows(currentFiltered).map(r => {
-        const linked = getLinkedFranchise(r.BranchName) || {};
+        const linked = r._rel || {};
         return {
           ...r,
           'FRANCHISES/STORE NAME': linked['FRANCHISES/STORE NAME'] || '',
-          'ZONE': linked.Zone || '',
-          'RETAIL MANAGER': linked.RetailManager || '',
-          'STORE MANAGER': linked.StoreManager || '',
-          'JOIN_STATUS': getLinkedFranchise(r.BranchName) ? 'Matched' : 'Unlinked'
+          'ZONE': r._zone || '',
+          'RETAIL MANAGER': r._retailMgr || '',
+          'STORE MANAGER': r._storeMgr || '',
+          'JOIN_STATUS': r._rel ? 'Matched' : 'Unlinked'
         };
       });
       const headers = [...ALL_HEADERS, 'FRANCHISES/STORE NAME', 'ZONE', 'RETAIL MANAGER', 'STORE MANAGER', 'JOIN_STATUS'];
@@ -968,9 +968,40 @@
       URL.revokeObjectURL(url);
     }
 
-    async function loadData() {
-      document.getElementById('status').textContent = 'Syncing live sales & franchise data...';
+    function hydrateFromCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const cached = JSON.parse(raw);
+        if (!Array.isArray(cached.rows) || !cached.rows.length) return false;
+        allRows = cached.rows.map(normalizeRow);
+        franchiseMap = new Map(Object.entries(cached.franchises || {}));
+        attachRelationsToRows();
+        syncCascadingFilters();
+        render();
+        document.getElementById('status').textContent = `Cached (${allRows.length} rows) • Syncing live...`;
+        return true;
+      } catch {
+        return false;
+      }
+    }
 
+    function saveCache(salesRows) {
+      try {
+        const slimRows = salesRows.map(r => {
+          const copy = { ...r };
+          delete copy._branchNorm; delete copy._search; delete copy._searchFull; delete copy._rel; delete copy._zone; delete copy._retailMgr; delete copy._storeMgr; delete copy._norm;
+          return copy;
+        });
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          ts: Date.now(),
+          rows: slimRows,
+          franchises: Object.fromEntries(franchiseMap)
+        }));
+      } catch {}
+    }
+
+    async function loadData() {
       const [salesRes, franchiseRes] = await Promise.allSettled([
         fetch(API_URL, { cache: 'no-store' }),
         fetch(FRANCHISE_API_URL, { cache: 'no-store' })
@@ -985,16 +1016,17 @@
       if (franchiseRes.status === 'fulfilled' && franchiseRes.value.ok) {
         try {
           const text = await franchiseRes.value.text();
-          const franchiseData = JSON.parse(text);
-          buildFranchiseIndex(extractRows(franchiseData));
+          buildFranchiseIndex(extractRows(JSON.parse(text)));
           franchiseMsg = `${franchiseMap.size} stores linked`;
-        } catch (e) {
-          franchiseMsg = 'Franchise auth/CORS block (HTML response)';
+        } catch {
+          franchiseMsg = 'Franchise auth/CORS block';
         }
       } else {
-        franchiseMsg = 'Franchise API unavailable (CORS/network)';
+        attachRelationsToRows();
+        franchiseMsg = 'Franchise API unavailable';
       }
 
+      saveCache(allRows);
       syncCascadingFilters();
       render();
 
@@ -1005,24 +1037,33 @@
     initMultiSelects();
 
     ['fromDate', 'toDate'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => { syncCascadingFilters(); render(); });
+      document.getElementById(id).addEventListener('change', () => scheduleUpdate(true));
     });
 
-    document.getElementById('applyBtn').addEventListener('click', () => { syncCascadingFilters(); render(); });
+    document.getElementById('applyBtn').addEventListener('click', () => scheduleUpdate(true));
     document.getElementById('resetBtn').addEventListener('click', () => {
       ['fromDate', 'toDate', 'searchBox'].forEach(id => { document.getElementById(id).value = ''; });
-      Object.keys(multiFilters).forEach(key => { multiFilters[key].selected.clear(); updateMultiButton(key); });
-      syncCascadingFilters();
-      render();
+      Object.keys(multiFilters).forEach(key => {
+        multiFilters[key].selected.clear();
+        multiFilters[key].selectedNorm.clear();
+        updateMultiButton(key);
+      });
+      scheduleUpdate(true);
     });
-    document.getElementById('searchBox').addEventListener('input', () => { syncCascadingFilters(); render(); });
+    document.getElementById('searchBox').addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => scheduleUpdate(true), 150);
+    });
     document.getElementById('toggleColsBtn').addEventListener('click', () => { showAllCols = !showAllCols; renderTable(currentFiltered); });
     document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
     document.getElementById('refreshBtn').addEventListener('click', () => loadData().catch(err => alert(err.message)));
 
     setInterval(() => { if (document.getElementById('autoSync').checked) loadData().catch(() => {}); }, 120000);
 
-    loadData().catch(err => { document.getElementById('status').textContent = 'Error: ' + err.message; });
+    const hadCache = hydrateFromCache();
+    loadData().catch(err => {
+      if (!hadCache) document.getElementById('status').textContent = 'Error: ' + err.message;
+    });
   </script>
 </body>
 </html>
