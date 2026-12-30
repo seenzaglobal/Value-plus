@@ -37,44 +37,63 @@
     /* Branded Header matching VALUE PLUS banner */
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 14px 18px; margin-bottom: 16px;
+      gap: 12px 18px; margin-bottom: 16px;
       background: linear-gradient(135deg, var(--brand-blue-dark) 0%, var(--brand-blue) 60%, #3768be 100%);
       color: #ffffff;
-      padding: 16px 22px;
+      padding: 14px 20px;
       border-radius: 18px;
       border-bottom: 4px solid var(--brand-green);
       box-shadow: 0 10px 26px rgba(45, 88, 167, 0.24);
     }
-    .brand-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; min-width: 0; flex: 1 1 360px; }
+    .brand-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 auto; }
     .brand-lockup {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 14px;
-      padding: 9px 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 12px;
+      padding: 8px 14px;
       line-height: 1.05;
       flex-shrink: 0;
     }
     .brand-wordmark {
-      display: flex; align-items: baseline; gap: 6px;
-      font-size: clamp(20px, 2.4vw, 26px); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase;
+      display: flex; align-items: baseline; gap: 5px;
+      font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase;
     }
     .brand-value { color: #ffffff; }
     .brand-plus { color: var(--brand-green); }
     .brand-tagline {
       margin-top: 4px;
-      font-size: clamp(10.5px, 1.1vw, 12px); font-weight: 600; color: rgba(255, 255, 255, 0.95);
-      letter-spacing: 0.03em;
-      display: flex; align-items: center; gap: 7px;
+      font-size: clamp(10px, 1vw, 11.5px); font-weight: 600; color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 0.02em;
+      display: flex; align-items: center; gap: 6px;
       white-space: nowrap;
     }
     .brand-tagline::before, .brand-tagline::after {
-      content: ''; width: 16px; height: 1.5px; background: rgba(255, 255, 255, 0.65);
+      content: ''; width: 14px; height: 1.5px; background: rgba(255, 255, 255, 0.65);
     }
-    .topbar-title-wrap { min-width: 0; flex: 1 1 200px; }
+    .topbar-title-wrap { min-width: 0; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
     .topbar-title-wrap h1 { margin: 0; font-size: clamp(16px, 2vw, 20px); font-weight: 800; letter-spacing: -0.01em; color: #fff; }
+    .date-range-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(122, 193, 67, 0.75);
+      color: #f4fce8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .date-range-pill::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--brand-green);
+      flex-shrink: 0;
+    }
     .topbar .meta-line { color: rgba(255, 255, 255, 0.88); margin-top: 4px; overflow-wrap: anywhere; }
-    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .topbar-actions { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
 
     .card {
       background: var(--surface);
@@ -289,6 +308,7 @@
     button {
       height: 38px; padding: 0 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
       cursor: pointer; border: 1px solid transparent; transition: 0.15s ease; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .btn-primary { background: linear-gradient(135deg, var(--brand-blue-dark), var(--brand-blue)); color: #fff; box-shadow: 0 4px 12px rgba(45, 88, 167, 0.25); }
     .btn-primary:hover { filter: brightness(1.07); }
@@ -298,9 +318,12 @@
     .btn-soft:hover { background: #e3f4d4; }
 
     .sync-toggle {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
-      color: #fff; background: rgba(255, 255, 255, 0.16); padding: 7px 12px; border-radius: 10px; cursor: pointer;
+      height: 38px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
+      color: #fff; background: rgba(255, 255, 255, 0.16); padding: 0 12px; border-radius: 10px; cursor: pointer;
+      white-space: nowrap;
     }
+    .sync-toggle input { margin: 0; accent-color: var(--brand-green); }
 
     /* KPIs */
     .kpis {
@@ -373,11 +396,18 @@
     .sort-ind { opacity: 0.65; margin-left: 4px; font-size: 10px; }
 
     @media (max-width: 640px) {
-      .topbar { padding: 14px 16px; border-radius: 14px; }
-      .brand-left { justify-content: center; text-align: center; flex-direction: column; gap: 10px; }
-      .topbar-actions { width: 100%; justify-content: stretch; }
-      .topbar-actions .sync-toggle { flex: 1; justify-content: center; }
-      .topbar-actions button { flex: 1; }
+      .topbar { padding: 12px 14px; border-radius: 14px; gap: 10px; flex-direction: column; align-items: stretch; }
+      .brand-left { flex-direction: row; align-items: center; gap: 10px; flex: none; }
+      .brand-lockup { padding: 6px 10px; border-radius: 10px; }
+      .brand-wordmark { font-size: 15px; gap: 4px; }
+      .brand-tagline { font-size: 9.5px; margin-top: 2px; gap: 4px; }
+      .brand-tagline::before, .brand-tagline::after { width: 8px; }
+      .topbar-title-wrap h1 { font-size: 15px; }
+      .date-range-pill { font-size: 11px; padding: 3px 9px; white-space: normal; }
+      .topbar .meta-line { font-size: 11px; margin-top: 3px; }
+      .topbar-actions { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+      .topbar-actions .sync-toggle { justify-content: center; padding: 0 10px; font-size: 12px; }
+      .topbar-actions button { padding: 0 14px; }
       .filter-card, .table-card { padding: 14px; border-radius: 14px; }
       .filter-btns button { flex: 1; }
       .table-tools { justify-content: stretch; }
@@ -399,7 +429,10 @@
           <div class="brand-tagline">रिश्ता विश्वास का</div>
         </div>
         <div class="topbar-title-wrap">
-          <h1>Sales Live Dashboard</h1>
+          <div class="title-row">
+            <h1>Sales Live Dashboard</h1>
+            <span id="headerDateRange" class="date-range-pill">Loading dates...</span>
+          </div>
           <div id="status" class="meta-line">Loading...</div>
         </div>
       </div>
@@ -504,6 +537,7 @@
 
     const NUMERIC_KEYS = new Set(['Quantity', 'Taxable Value', 'Total Value']);
     const CURRENCY_KEYS = new Set(['Taxable Value', 'Total Value']);
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     let allRows = [];
     let franchiseMap = new Map();
@@ -537,6 +571,45 @@
       const n = parseFloat(String(v ?? '').replace(/[^0-9.-]/g, ''));
       return Number.isFinite(n) ? n : 0;
     };
+
+    function formatDisplayDate(isoDate) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(isoDate || '').trim());
+      if (!m) return '';
+      const year = m[1];
+      const monthIdx = parseInt(m[2], 10) - 1;
+      const day = m[3];
+      const mon = MONTHS[monthIdx] || m[2];
+      return `${day}-${mon}'${year}`;
+    }
+
+    function updateHeaderDateRange(rows) {
+      const el = document.getElementById('headerDateRange');
+      const fromInput = document.getElementById('fromDate').value;
+      const toInput = document.getElementById('toDate').value;
+
+      let minD = '';
+      let maxD = '';
+
+      for (let i = 0; i < rows.length; i++) {
+        const d = rows[i].InvDate;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+        if (!minD || d < minD) minD = d;
+        if (!maxD || d > maxD) maxD = d;
+      }
+
+      const startIso = fromInput || minD;
+      const endIso = toInput || maxD;
+      const fText = formatDisplayDate(startIso);
+      const tText = formatDisplayDate(endIso);
+
+      if (fText && tText) {
+        el.textContent = fText === tText ? `Date: ${fText}` : `From ${fText} to ${tText}`;
+      } else if (fText || tText) {
+        el.textContent = `Date: ${fText || tText}`;
+      } else {
+        el.textContent = 'All Dates';
+      }
+    }
 
     function setSelected(cfg, vals) {
       cfg.selected = new Set(vals);
@@ -1028,6 +1101,7 @@
     function render() {
       renderChips();
       currentFiltered = getFilteredRows();
+      updateHeaderDateRange(currentFiltered.length ? currentFiltered : allRows);
 
       let total = 0, taxable = 0, qty = 0;
       const invSet = new Set();
