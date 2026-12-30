@@ -34,7 +34,6 @@
     }
     .container { max-width: 1440px; margin: 0 auto; width: 100%; }
 
-    /* Branded Header matching VALUE PLUS banner */
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px 18px; margin-bottom: 16px;
@@ -48,288 +47,77 @@
     .brand-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 auto; }
     .brand-lockup {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 12px;
-      padding: 8px 14px;
-      line-height: 1.05;
-      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 12px; padding: 8px 14px; line-height: 1.05; flex-shrink: 0;
     }
-    .brand-wordmark {
-      display: flex; align-items: baseline; gap: 5px;
-      font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase;
-    }
+    .brand-wordmark { display: flex; align-items: baseline; gap: 5px; font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; }
     .brand-value { color: #ffffff; }
     .brand-plus { color: var(--brand-green); }
-    .brand-tagline {
-      margin-top: 4px;
-      font-size: clamp(10px, 1vw, 11.5px); font-weight: 600; color: rgba(255, 255, 255, 0.95);
-      letter-spacing: 0.02em;
-      display: flex; align-items: center; gap: 6px;
-      white-space: nowrap;
-    }
-    .brand-tagline::before, .brand-tagline::after {
-      content: ''; width: 14px; height: 1.5px; background: rgba(255, 255, 255, 0.65);
-    }
+    .brand-tagline { margin-top: 4px; font-size: clamp(10px, 1vw, 11.5px); font-weight: 600; color: rgba(255, 255, 255, 0.95); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .brand-tagline::before, .brand-tagline::after { content: ''; width: 14px; height: 1.5px; background: rgba(255, 255, 255, 0.65); }
     .topbar-title-wrap { min-width: 0; }
     .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
-    .topbar-title-wrap h1 { margin: 0; font-size: clamp(16px, 2vw, 20px); font-weight: 800; letter-spacing: -0.01em; color: #fff; }
-    .date-range-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(122, 193, 67, 0.75);
-      color: #f4fce8;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-    .date-range-pill::before {
-      content: '';
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--brand-green);
-      flex-shrink: 0;
-    }
+    .topbar-title-wrap h1 { margin: 0; font-size: clamp(16px, 2vw, 20px); font-weight: 800; color: #fff; }
+    .date-range-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(122, 193, 67, 0.75); color: #f4fce8; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .date-range-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-green); flex-shrink: 0; }
     .topbar .meta-line { color: rgba(255, 255, 255, 0.88); margin-top: 4px; overflow-wrap: anywhere; }
-    .topbar-actions { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-shrink: 0; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    /* Filter panel */
-    .filter-card {
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      overflow: visible;
-      position: relative;
-      z-index: 20;
-      border-top: 4px solid var(--brand-blue);
-    }
-    .filter-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(150px, 1fr));
-      gap: 14px 16px;
-      align-items: end;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .filter-card { padding: 18px 20px; margin-bottom: 16px; overflow: visible; position: relative; z-index: 20; border-top: 4px solid var(--brand-blue); }
+    .filter-grid { display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 14px 16px; align-items: end; }
     @media (max-width: 1280px) { .filter-grid { grid-template-columns: repeat(4, minmax(150px, 1fr)); } }
     @media (max-width: 960px) { .filter-grid { grid-template-columns: repeat(3, minmax(145px, 1fr)); } }
     @media (max-width: 680px) { .filter-grid { grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 12px; } }
     @media (max-width: 440px) { .filter-grid { grid-template-columns: 1fr; } }
 
     .field { min-width: 0; }
-    .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--brand-blue-dark);
-      margin-bottom: 7px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-blue-dark); margin-bottom: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .field input[type="date"], .field input[type="text"], .field input[type="password"], .field input[type="number"], .field select, .field textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); font-size: 13px; outline: none;
     }
-    .field input[type="date"] {
-      width: 100%;
-      height: 40px;
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 400;
-      outline: none;
-    }
-    .field input[type="date"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45, 88, 167, 0.15); }
+    .field input[type="date"], .field input[type="text"], .field input[type="password"], .field input[type="number"], .field select { height: 40px; padding: 0 10px; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45, 88, 167, 0.15); }
 
-    /* Multi-select dropdown */
     .ms { position: relative; }
     .ms.open { z-index: 999; }
-    .ms-btn {
-      width: 100%;
-      height: 40px;
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 400;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-    }
+    .ms-btn { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
     .ms-btn:hover, .ms.open .ms-btn { border-color: var(--primary); background: #f8fbff; }
-    .ms-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; font-weight: 400; }
+    .ms-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
     .ms-caret { color: var(--brand-blue); font-size: 11px; flex-shrink: 0; }
-    .ms-badge {
-      background: linear-gradient(135deg, var(--brand-blue), var(--brand-green));
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .ms-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      width: 320px;
-      max-width: min(92vw, 360px);
-      background: #ffffff;
-      border: 1px solid #b8cae8;
-      border-radius: 12px;
-      box-shadow: 0 18px 40px rgba(30, 63, 125, 0.2);
-      z-index: 9999;
-      padding: 10px;
-    }
+    .ms-badge { background: linear-gradient(135deg, var(--brand-blue), var(--brand-green)); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; flex-shrink: 0; }
+    .ms-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; width: 320px; max-width: min(92vw, 360px); background: #fff; border: 1px solid #b8cae8; border-radius: 12px; box-shadow: 0 18px 40px rgba(30, 63, 125, 0.2); z-index: 9999; padding: 10px; }
     .ms-menu.align-right { left: auto; right: 0; }
     .ms.open .ms-menu { display: block; }
-    .ms-search {
-      width: 100%;
-      height: 38px;
-      padding: 0 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 400;
-      margin-bottom: 8px;
-      outline: none;
-      color: #0f172a;
-      background: #f8fafc;
-    }
-    .ms-search:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(45, 88, 167, 0.14); }
+    .ms-search { width: 100%; height: 38px; padding: 0 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; margin-bottom: 8px; outline: none; background: #f8fafc; }
     .ms-actions { display: flex; gap: 8px; margin-bottom: 8px; }
-    .ms-actions button { height: 32px; padding: 0 10px; font-size: 12px; font-weight: 500; border-radius: 7px; flex: 1; }
-
-    .ms-list {
-      max-height: 250px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .ms-item {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 10px !important;
-      padding: 8px 10px !important;
-      border-radius: 8px;
-      font-size: 13px !important;
-      font-weight: 400 !important;
-      line-height: 1.35 !important;
-      cursor: pointer;
-      color: #0f172a !important;
-      background: #fff;
-      margin: 0 !important;
-      text-transform: none !important;
-      letter-spacing: normal !important;
-    }
+    .ms-actions button { height: 32px; padding: 0 10px; font-size: 12px; border-radius: 7px; flex: 1; }
+    .ms-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .ms-item { display: flex !important; align-items: center !important; gap: 10px !important; padding: 8px 10px !important; border-radius: 8px; font-size: 13px !important; cursor: pointer; color: #0f172a !important; background: #fff; margin: 0 !important; }
     .ms-item:hover { background: #edf3fc !important; }
     .ms-item.is-checked { background: #f1f9eb !important; }
-    .ms-item input[type="checkbox"] {
-      margin: 0 !important;
-      width: 16px !important;
-      height: 16px !important;
-      min-width: 16px;
-      flex: 0 0 16px;
-      accent-color: var(--brand-blue);
-      cursor: pointer;
-    }
-    .ms-item .ms-opt-text {
-      display: block !important;
-      flex: 1 1 auto;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #1e293b !important;
-      font-weight: 400 !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-    }
-
-    /* Mobile bottom-sheet dropdown */
-    .ms-backdrop { display: none; }
-    @media (max-width: 640px) {
-      .ms.open .ms-backdrop {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.42);
-        z-index: 9990;
-      }
-      .ms.open .ms-menu {
-        position: fixed;
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        max-width: 100%;
-        border-radius: 18px 18px 0 0;
-        padding: 14px 14px max(18px, env(safe-area-inset-bottom));
-        z-index: 9999;
-      }
-      .ms-list { max-height: 46vh; }
-    }
+    .ms-item input[type="checkbox"] { margin: 0 !important; width: 16px !important; height: 16px !important; accent-color: var(--brand-blue); }
+    .ms-item .ms-opt-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .active-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .active-chips:empty { display: none; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #edf3fc;
-      color: var(--brand-blue-dark); border: 1px solid #b8cae8;
-      font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
-      max-width: 100%;
-    }
+    .chip { display: inline-flex; align-items: center; gap: 6px; background: #edf3fc; color: var(--brand-blue-dark); border: 1px solid #b8cae8; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; }
     .chip button { all: unset; cursor: pointer; font-weight: 700; line-height: 1; padding: 0 2px; }
 
-    .filter-footer {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0;
-    }
+    .filter-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
     .filter-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; width: 100%; }
     .meta-line { font-size: 12px; color: var(--muted); }
 
-    button {
-      height: 38px; padding: 0 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      cursor: pointer; border: 1px solid transparent; transition: 0.15s ease; white-space: nowrap;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    button { height: 38px; padding: 0 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: 0.15s ease; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
     .btn-primary { background: linear-gradient(135deg, var(--brand-blue-dark), var(--brand-blue)); color: #fff; box-shadow: 0 4px 12px rgba(45, 88, 167, 0.25); }
-    .btn-primary:hover { filter: brightness(1.07); }
     .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
     .btn-soft { background: #f1f9eb; color: #3d6f18; border-color: #bfe3a3; }
-    .btn-soft:hover { background: #e3f4d4; }
+    .btn-admin { background: #0f172a; color: #f8fafc; border-color: rgba(122, 193, 67, 0.7); }
 
-    .sync-toggle {
-      height: 38px;
-      display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
-      color: #fff; background: rgba(255, 255, 255, 0.16); padding: 0 12px; border-radius: 10px; cursor: pointer;
-      white-space: nowrap;
-    }
+    .sync-toggle { height: 38px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.16); padding: 0 12px; border-radius: 10px; cursor: pointer; }
     .sync-toggle input { margin: 0; accent-color: var(--brand-green); }
 
-    /* KPIs */
-    .kpis {
-      display: grid; grid-template-columns: repeat(4, minmax(190px, 1fr));
-      gap: 14px; margin-bottom: 16px;
-    }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px; }
     @media (max-width: 1024px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) { .kpis { grid-template-columns: 1fr; gap: 10px; } }
     .kpi { padding: 16px 18px; text-align: center; position: relative; overflow: hidden; }
@@ -339,18 +127,10 @@
     .kpi:nth-child(3)::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
     .kpi:nth-child(4)::before { background: linear-gradient(90deg, #d97706, #f59e0b); }
     .kpi-title { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin: 7px 0 4px; color: var(--text); }
-    .kpi:nth-child(1) .kpi-value { color: var(--brand-blue-dark); }
-    .kpi:nth-child(2) .kpi-value { color: #3d6f18; }
-    .kpi:nth-child(3) .kpi-value { color: #0369a1; }
-    .kpi:nth-child(4) .kpi-value { color: #b45309; }
+    .kpi-value { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin: 7px 0 4px; }
     .kpi-sub { font-size: 12px; color: #94a3b8; }
 
-    /* Charts */
-    .charts {
-      display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr));
-      gap: 14px; margin-bottom: 16px;
-    }
+    .charts { display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }
     @media (max-width: 1120px) { .charts { grid-template-columns: 1fr; } }
     .chart-card { padding: 15px 16px; }
     .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 10px; }
@@ -358,63 +138,81 @@
     .chart-head span { font-size: 12px; color: var(--muted); }
     .chart-box { position: relative; height: clamp(200px, 32vw, 250px); }
 
-    /* Table */
-    .table-card { padding: 16px 18px; position: relative; z-index: 1; border-top: 4px solid var(--brand-green); }
-    .table-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 14px;
-    }
+    .table-card { padding: 16px 18px; position: relative; z-index: 1; border-top: 4px solid var(--brand-green); margin-bottom: 16px; }
+    .table-card.admin-accent { border-top-color: #0f172a; }
+    .table-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .table-head h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--brand-blue-dark); }
     .table-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
     .table-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; justify-content: flex-end; }
-    .search-input {
-      height: 38px; flex: 1 1 240px; min-width: 180px; max-width: 360px; padding: 0 12px;
-      border: 1px solid var(--border); border-radius: 10px; font-size: 13px; outline: none; background: #f8fafc;
-    }
-    .search-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(45, 88, 167, 0.14); }
+    .search-input { height: 38px; flex: 1 1 240px; min-width: 180px; max-width: 360px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; outline: none; background: #f8fafc; }
 
-    .table-wrap {
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      max-height: min(62vh, 540px);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-    }
+    .design-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .design-tab { height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: #f8fafc; color: var(--text); cursor: pointer; }
+    .design-tab.active { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+
+    .table-wrap { overflow: auto; max-height: min(68vh, 640px); border: 1px solid var(--border-soft); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    thead th {
-      position: sticky; top: 0; z-index: 2;
-      background: linear-gradient(180deg, #edf3fc 0%, #dce7f8 100%);
-      color: var(--brand-blue-dark);
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      padding: 11px 13px; border-bottom: 2px solid var(--brand-green);
-      text-align: left; white-space: nowrap; cursor: pointer; user-select: none;
-    }
+    thead th { position: sticky; top: 0; z-index: 2; background: linear-gradient(180deg, #edf3fc 0%, #dce7f8 100%); color: var(--brand-blue-dark); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 11px 13px; border-bottom: 2px solid var(--brand-green); text-align: left; white-space: nowrap; cursor: pointer; }
     thead th.num, tbody td.num { text-align: right; }
-    tbody td { padding: 10px 13px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; color: #1e293b; font-weight: 400; }
+    tbody td { padding: 10px 13px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; color: #1e293b; }
     tbody tr:nth-child(even) { background: #f9fbfe; }
     tbody tr:hover { background: #edf3fc; }
     .sort-ind { opacity: 0.65; margin-left: 4px; font-size: 10px; }
 
-    @media (max-width: 640px) {
-      .topbar { padding: 12px 14px; border-radius: 14px; gap: 10px; flex-direction: column; align-items: stretch; }
-      .brand-left { flex-direction: row; align-items: center; gap: 10px; flex: none; }
-      .brand-lockup { padding: 6px 10px; border-radius: 10px; }
-      .brand-wordmark { font-size: 15px; gap: 4px; }
-      .brand-tagline { font-size: 9.5px; margin-top: 2px; gap: 4px; }
-      .brand-tagline::before, .brand-tagline::after { width: 8px; }
-      .topbar-title-wrap h1 { font-size: 15px; }
-      .date-range-pill { font-size: 11px; padding: 3px 9px; white-space: normal; }
-      .topbar .meta-line { font-size: 11px; margin-top: 3px; }
-      .topbar-actions { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-      .topbar-actions .sync-toggle { justify-content: center; padding: 0 10px; font-size: 12px; }
-      .topbar-actions button { padding: 0 14px; }
-      .filter-card, .table-card { padding: 14px; border-radius: 14px; }
-      .filter-btns button { flex: 1; }
-      .table-tools { justify-content: stretch; }
-      .search-input { max-width: none; flex: 1 1 100%; }
-      .table-tools button { flex: 1; }
-      thead th, tbody td { padding: 9px 10px; font-size: 12px; }
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 10000; align-items: center; justify-content: center; padding: 16px; }
+    #fieldModal.modal-backdrop { z-index: 10020; }
+    #filterModal.modal-backdrop { z-index: 10050; background: rgba(15, 23, 42, 0.68); }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card { width: 100%; max-width: 1040px; max-height: 92vh; overflow: auto; background: #fff; border-radius: 18px; border-top: 4px solid var(--brand-green); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); padding: 20px 22px; }
+    .modal-card.auth-card { max-width: 400px; }
+    .modal-card.field-modal { max-width: 680px; border-top: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; max-height: 92vh; }
+    .modal-card.filter-modal { max-width: 960px; border-top: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; max-height: 92vh; }
+
+    .field-modal-bar { background: linear-gradient(135deg, #56a6e6 0%, #6ab5eb 100%); color: #0f172a; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; flex-shrink: 0; }
+    .field-modal-body { padding: 18px 20px; overflow-y: auto; flex: 1 1 auto; }
+    .field-id-line { font-size: 13px; color: #475569; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .formula-editor { display: grid; grid-template-columns: 44px 1fr; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; min-height: 140px; }
+    .formula-gutter { background: #f1f5f9; color: #94a3b8; text-align: right; padding: 10px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; user-select: none; border-right: 1px solid #e2e8f0; }
+    .formula-textarea { border: 0 !important; box-shadow: none !important; resize: vertical; min-height: 140px; padding: 10px 12px !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mini-chip { height: 26px; padding: 0 9px; border-radius: 6px; font-size: 11px; background: #edf3fc; color: var(--brand-blue-dark); border: 1px solid #b8cae8; cursor: pointer; }
+    .calc-filter-box { margin-top: 14px; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
+    .calc-filter-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .calc-filter-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e8f0fe; color: #174ea6; }
+    .field-modal-footer { padding: 12px 20px; border-top: 1px solid #e2e8f0; background: #fff; display: flex; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+
+    .cf-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid #e2e8f0; background: #fff; flex-shrink: 0; }
+    .cf-header h3 { margin: 0; font-size: 18px; font-weight: 600; color: #1f2937; }
+    .cf-body { padding: 18px 22px; background: #fff; overflow-y: auto; flex: 1 1 auto; }
+    .cf-top-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 16px; }
+    .cf-source-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f1f3f4; color: #374151; font-size: 13px; }
+    .cf-clauses-box { background: #f8f9fa; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .cf-clause-row { display: grid; grid-template-columns: 118px 185px 175px 1fr auto; gap: 10px; align-items: center; background: #fff; border: 1px solid #dadce0; border-radius: 8px; padding: 8px 10px; }
+    @media (max-width: 820px) { .cf-clause-row { grid-template-columns: 1fr 1fr; } }
+    .cf-field-badge { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px; border-radius: 6px; border: 1px solid #dadce0; background: #f8fafc; font-size: 12px; }
+    .cf-field-badge .abc { background: #e6f4ea; color: #137333; font-weight: 700; font-size: 10px; padding: 2px 5px; border-radius: 4px; }
+    .cf-val-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 38px; border: 1.5px solid #1a73e8; border-radius: 6px; padding: 4px 8px; background: #fff; }
+    .cf-val-chip { display: inline-flex; align-items: center; gap: 6px; background: #e8f0fe; color: #174ea6; font-size: 12px; font-weight: 500; padding: 4px 9px; border-radius: 999px; }
+    .cf-val-chip button { all: unset; cursor: pointer; font-weight: 700; line-height: 1; }
+    .cf-val-input { border: 0 !important; box-shadow: none !important; height: 28px !important; padding: 0 4px !important; min-width: 110px; flex: 1; font-size: 12.5px !important; }
+    .cf-logic-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .cf-footer { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-top: 1px solid #e2e8f0; background: #fff; flex-shrink: 0; }
+
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; font-size: 18px; color: var(--brand-blue-dark); }
+    .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .admin-grid { grid-template-columns: 1fr; } }
+    .admin-box { border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
+    .admin-box h4 { margin: 0 0 8px; font-size: 13px; color: var(--brand-blue-dark); }
+    .col-pick-list { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 6px; max-height: 190px; overflow: auto; }
+    .col-pick-item { display: flex; align-items: center; gap: 6px; font-size: 12px; background: #fff; padding: 6px 8px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; }
+    .val-config-list { display: flex; flex-direction: column; gap: 8px; }
+    .val-config-row { display: grid; grid-template-columns: 1.2fr 0.75fr 0.8fr 0.9fr 0.9fr auto; gap: 6px; align-items: center; background: #fff; padding: 8px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    @media (max-width: 820px) { .val-config-row { grid-template-columns: 1fr 1fr; } }
+    .calc-card-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; }
+    .saved-designs-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; padding: 10px 12px; background: #edf3fc; border-radius: 12px; }
+    .err-text { color: #b91c1c; font-size: 12px; margin-top: 6px; min-height: 16px; }
   </style>
 </head>
 <body>
@@ -422,10 +220,7 @@
     <header class="topbar">
       <div class="brand-left">
         <div class="brand-lockup" aria-label="VALUE PLUS — रिश्ता विश्वास का">
-          <div class="brand-wordmark">
-            <span class="brand-value">VALUE</span>
-            <span class="brand-plus">PLUS</span>
-          </div>
+          <div class="brand-wordmark"><span class="brand-value">VALUE</span><span class="brand-plus">PLUS</span></div>
           <div class="brand-tagline">रिश्ता विश्वास का</div>
         </div>
         <div class="topbar-title-wrap">
@@ -437,12 +232,12 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button id="openAdminBtn" class="btn-admin">Admin Panel</button>
         <label class="sync-toggle"><input type="checkbox" id="autoSync" checked /> Auto-sync (2m)</label>
         <button id="refreshBtn" class="btn-secondary">Refresh Now</button>
       </div>
     </header>
 
-    <!-- Filter Panel -->
     <section class="card filter-card">
       <div class="filter-grid">
         <div class="field"><label for="fromDate">From Date</label><input type="date" id="fromDate" /></div>
@@ -458,9 +253,7 @@
         <div class="field" id="ms-charDesc"></div>
         <div class="field" id="ms-eol"></div>
       </div>
-
       <div id="activeChips" class="active-chips"></div>
-
       <div class="filter-footer">
         <div class="filter-btns">
           <button id="applyBtn" class="btn-primary">Apply filters</button>
@@ -469,7 +262,6 @@
       </div>
     </section>
 
-    <!-- KPIs -->
     <section class="kpis">
       <div class="card kpi"><div class="kpi-title">Gross sales value</div><div class="kpi-value" id="kpiTotal">₹0</div><div class="kpi-sub">Value including tax</div></div>
       <div class="card kpi"><div class="kpi-title">Taxable sales</div><div class="kpi-value" id="kpiTaxable">₹0</div><div class="kpi-sub">Before tax</div></div>
@@ -477,14 +269,30 @@
       <div class="card kpi"><div class="kpi-title">Invoices</div><div class="kpi-value" id="kpiInv">0</div><div class="kpi-sub">Unique invoices in selection</div></div>
     </section>
 
-    <!-- Charts -->
     <section class="charts">
       <div class="card chart-card"><div class="chart-head"><h3>Sales trend</h3><span>By invoice date / label</span></div><div class="chart-box"><canvas id="trendChart"></canvas></div></div>
       <div class="card chart-card"><div class="chart-head"><h3>Top stores</h3><span>By sales value</span></div><div class="chart-box"><canvas id="branchChart"></canvas></div></div>
       <div class="card chart-card"><div class="chart-head"><h3>Sales by brand</h3><span>Top 8 brands</span></div><div class="chart-box"><canvas id="brandChart"></canvas></div></div>
     </section>
 
-    <!-- Sales Table -->
+    <section id="adminDesignedSection" class="card table-card admin-accent" style="display:none;">
+      <div class="table-head">
+        <div>
+          <h3 id="adminTableTitle">Custom Designed Table</h3>
+        </div>
+        <div class="table-tools">
+          <button id="exportAdminCsvBtn" class="btn-soft">Export Designed CSV</button>
+        </div>
+      </div>
+      <div id="designTabs" class="design-tabs"></div>
+      <div class="table-wrap">
+        <table>
+          <thead id="adminThead"></thead>
+          <tbody id="adminTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="card table-card">
       <div class="table-head">
         <div>
@@ -506,47 +314,157 @@
     </section>
   </div>
 
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card auth-card">
+      <div class="modal-head"><h3>Admin Login</h3><button id="closeAuthBtn" class="btn-secondary">✕</button></div>
+      <div class="field"><label for="adminPassInput">Password</label><input type="password" id="adminPassInput" placeholder="Enter admin password" /><div id="authError" class="err-text"></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px;"><button id="unlockAdminBtn" class="btn-primary" style="flex:1;">Unlock Admin Panel</button></div>
+    </div>
+  </div>
+
+  <div id="designerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Admin Panel — Manage Designs</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="newDesignBtn" class="btn-soft" type="button">+ New Design</button>
+          <button id="deleteDesignBtn" class="btn-secondary" type="button">Delete</button>
+          <button id="lockAdminBtn" class="btn-secondary" type="button">Lock</button>
+          <button id="closeDesignerBtn" class="btn-secondary" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="saved-designs-bar">
+        <strong style="font-size:12px;color:var(--brand-blue-dark);">Saved Designs:</strong>
+        <select id="designSelector" style="height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:#fff;"></select>
+      </div>
+
+      <div class="admin-grid">
+        <div class="field"><label for="designTableName">Table Title</label><input type="text" id="designTableName" value="Sales + EW & CEHA" /></div>
+        <div class="field">
+          <label for="designJoinMode">Join / Data Mode</label>
+          <select id="designJoinMode">
+            <option value="right_join">Right Join (Sales + Franchise ⇄ EW &amp; CEHA on Store Name)</option>
+            <option value="sales_only">Sales Transactions Only</option>
+            <option value="extra_only">EW &amp; CEHA Ach. Report Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-box"><h4>Dimensions (Group / Text Columns)</h4><div id="dimPickList" class="col-pick-list"></div></div>
+        <div class="admin-box">
+          <h4>Values (Numeric Aggregations &amp; Per-Value Filters)</h4>
+          <div id="valPickList" class="col-pick-list" style="margin-bottom:10px;"></div>
+          <div id="valConfigList" class="val-config-list"></div>
+        </div>
+      </div>
+
+      <div class="admin-box" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h4 style="margin:0;">Dimension Filters (Include / Exclude Clauses)</h4>
+          <button id="openFilterModalBtn" class="btn-soft" type="button">+ Create Filter</button>
+        </div>
+        <div id="filterCardsList"></div>
+      </div>
+
+      <div class="admin-box" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h4 style="margin:0;">Calculated Columns (New Field Formula)</h4>
+          <button id="addCalcBtn" class="btn-soft" type="button">+ New Field</button>
+        </div>
+        <div id="calcCardsList"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <button id="hideAllDesignsBtn" class="btn-secondary" type="button">Hide Designed Tables</button>
+        <button id="saveDesignBtn" class="btn-primary" type="button">Save &amp; Render Table</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="filterModal" class="modal-backdrop">
+    <div class="modal-card filter-modal">
+      <div class="cf-header"><h3 id="cfModalTitle">Create Filter</h3><button id="closeFilterModalBtn" class="btn-secondary" type="button">✕ CLOSE</button></div>
+      <div class="cf-body">
+        <div class="cf-top-row">
+          <div class="field" style="width:240px;margin:0;"><label for="cfName">Name</label><input type="text" id="cfName" placeholder="Filter name" /></div>
+          <div class="cf-source-pill">📄 <span id="cfSourceLabel">Sales 2.0 - Sales</span></div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-left:auto;"><input type="checkbox" id="cfSuggestToggle" checked /> Show suggested values while typing</label>
+        </div>
+        <datalist id="cfSuggestList"></datalist>
+        <div id="cfClausesBox" class="cf-clauses-box"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;"><button id="addClauseBtn" class="btn-secondary" type="button">+ Add clause</button><span id="cfClauseCount" class="meta-line"></span></div>
+      </div>
+      <div class="cf-footer">
+        <span id="cfFooterHint" class="meta-line">Matches rows before grouping &amp; aggregations</span>
+        <div style="display:flex;gap:8px;"><button id="cancelFilterModalBtn" class="btn-secondary" type="button">Cancel</button><button id="saveFilterModalBtn" class="btn-primary" type="button">Save</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fieldModal" class="modal-backdrop">
+    <div class="modal-card field-modal">
+      <div class="field-modal-bar"><span>AUT &nbsp; New Field</span><button id="closeFieldModalBtn" type="button" style="height:28px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,0.75);color:#0f172a;">✕</button></div>
+      <div class="field-modal-body">
+        <div class="field-id-line">
+          <span>Source field ID: <strong id="nfSourceId">qt_wc4bcucpae</strong></span>
+          <span id="nfFilterBadge" class="calc-filter-badge">0 field filter(s)</span>
+        </div>
+        <div class="field" style="margin-bottom:12px;"><input type="text" id="nfDisplayName" placeholder="Display name" /></div>
+        <div class="field" style="margin-bottom:12px;"><label for="nfDataType">Data type</label><select id="nfDataType"><option value="number">123 Number</option><option value="currency">₹ Currency (INR)</option><option value="percent">% Percent</option></select></div>
+        <div class="field" style="margin-bottom:12px;"><label for="nfDisplayFormat">Display Format</label><select id="nfDisplayFormat"><option value="default">Default</option><option value="integer">Integer (0 decimals)</option><option value="decimal2">Decimal (2 decimals)</option><option value="inr">INR (₹)</option></select></div>
+        <div class="field">
+          <label for="nfFormula">Formula</label>
+          <div class="formula-editor"><div class="formula-gutter">1<br>2<br>3<br>4<br>5</div><textarea id="nfFormula" class="formula-textarea" placeholder="[Total Value] - [Taxable Value]"></textarea></div>
+          <div class="chip-row" id="nfFieldChips"></div>
+        </div>
+
+        <div class="calc-filter-box">
+          <div class="calc-filter-head">
+            <div>
+              <strong style="font-size:12.5px;color:var(--brand-blue-dark);">Dimension Filters (Include / Exclude Clauses)</strong>
+              <div class="meta-line">Applies only to this calculated column's formula values</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="nfAddFilterBtn" class="btn-soft" type="button" style="height:32px;padding:0 12px;font-size:12px;">+ Add Filter</button>
+              <button id="nfClearFiltersBtn" class="btn-secondary" type="button" style="height:32px;padding:0 12px;font-size:12px;">Clear</button>
+            </div>
+          </div>
+          <div id="nfFilterCardsList"></div>
+        </div>
+      </div>
+      <div class="field-modal-footer">
+        <button id="cancelFieldModalBtn" class="btn-secondary" type="button">Cancel</button>
+        <button id="applyFieldModalBtn" class="btn-primary" type="button">Apply</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbw372K--lfWTIPqTFZfV0BtwvoqUV-nYZj9AHIBlcK1hpHnbjZi_ceb3Erzd1tdT9BI/exec';
     const FRANCHISE_API_URL = 'https://script.googleusercontent.com/a/macros/valueplusretail.com/echo?user_content_key=AYwcFurCAtA9WsKHVLL5hYUZDwB8WpEr56MEqxxlnOyrDvZbC3JMnizlY2A7n7Sv83VXq5IlKQVN1lx17hTQpSSeeNBPV19onhBXx-4nIrOwpi7_KebWdc2JnJSoUfi2_DfRM8VfwK8PrcZnW0JYH9CcD6uIK4_4AVkqmNl0JnDu6YRD_oJfhpU1QN6H3RnA_-Ub4LBNPQAh1gqt-hmabueONijkkHzbgOiPuxzzWKQnnZlvg4o3aYz-Nh9STXTT7MvrvEjD7aVHqDaI4TYNv-gdsQEglUYd1RHObOyLd7y0m6RC3ggGpoAwcnIk5je7Gyfi8c0tiSG7doDqoZPtXf4&lib=Mx0eVNh-g_LEE09_a18Rs0dftRaKOJe7L';
-    const CACHE_KEY = 'sales_live_dashboard_cache_v1';
-    const TABLE_PREVIEW_LIMIT = 250;
+    const EXTRA_API_URL = 'https://script.google.com/macros/s/AKfycbwlnu4W0EJf6A8MYF-G5FGxHABXAZidxayoYNMbgVhd7pb30s_qDqALK8E61gwCnsB6/exec';
+    const CACHE_KEY = 'sales_live_dashboard_cache_v9';
+    const ADMIN_DESIGNS_KEY = 'sales_live_admin_designs_v5';
+    const ADMIN_PASS = '10021998';
 
-    const ALL_HEADERS = [
-      '#', 'InvNo', 'InvDate', 'Branch', 'BranchName', 'Customer Group', 'Cus_Code', 'Cus_Name',
-      'Brand', 'Item_Group', 'Item No.', 'Item/Service Description', 'ProdDesc', 'CharDesc',
-      'Capacity', 'Specification', 'EOL', 'Quantity', 'Taxable Value', 'Total Value', 'Type',
-      'Sales Employee Name'
-    ];
-
+    const ALL_HEADERS = ['#', 'InvNo', 'InvDate', 'Branch', 'BranchName', 'Customer Group', 'Cus_Code', 'Cus_Name', 'Brand', 'Item_Group', 'Item No.', 'Item/Service Description', 'ProdDesc', 'CharDesc', 'Capacity', 'Specification', 'EOL', 'Quantity', 'Taxable Value', 'Total Value', 'Type', 'Sales Employee Name'];
     const BASE_COMPACT_COLS = [
-      { key: 'InvDate', label: 'DATE', align: 'left' },
-      { key: 'InvNo', label: 'INVOICE', align: 'left' },
-      { key: 'BranchName', label: 'BRANCH NAME', align: 'left' },
-      { key: 'rel:Zone', label: 'ZONE', align: 'left' },
-      { key: 'rel:RetailManager', label: 'RETAIL MANAGER', align: 'left' },
-      { key: 'rel:StoreManager', label: 'STORE MANAGER', align: 'left' },
-      { key: 'Sales Employee Name', label: 'EMPLOYEE', align: 'left' },
-      { key: 'Brand', label: 'BRAND', align: 'left' },
-      { key: 'Item_Group', label: 'ITEM GROUP', align: 'left' },
-      { key: 'Item/Service Description', label: 'ITEM DESCRIPTION', align: 'left' },
-      { key: 'Quantity', label: 'QTY', align: 'right' },
-      { key: 'Taxable Value', label: 'TAXABLE VALUE', align: 'right', currency: true },
-      { key: 'Total Value', label: 'SALES VALUE', align: 'right', currency: true }
+      { key: 'InvDate', label: 'DATE', align: 'left' }, { key: 'InvNo', label: 'INVOICE', align: 'left' }, { key: 'BranchName', label: 'BRANCH NAME', align: 'left' },
+      { key: 'rel:Zone', label: 'ZONE', align: 'left' }, { key: 'rel:RetailManager', label: 'RETAIL MANAGER', align: 'left' }, { key: 'rel:StoreManager', label: 'STORE MANAGER', align: 'left' },
+      { key: 'Sales Employee Name', label: 'EMPLOYEE', align: 'left' }, { key: 'Brand', label: 'BRAND', align: 'left' }, { key: 'Item_Group', label: 'ITEM GROUP', align: 'left' },
+      { key: 'Item/Service Description', label: 'ITEM DESCRIPTION', align: 'left' }, { key: 'Quantity', label: 'QTY', align: 'right' },
+      { key: 'Taxable Value', label: 'TAXABLE VALUE', align: 'right', currency: true }, { key: 'Total Value', label: 'SALES VALUE', align: 'right', currency: true }
     ];
-
     const NUMERIC_KEYS = new Set(['Quantity', 'Taxable Value', 'Total Value']);
     const CURRENCY_KEYS = new Set(['Taxable Value', 'Total Value']);
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-    let allRows = [];
-    let franchiseMap = new Map();
-    let currentFiltered = [];
-    let showAllCols = false;
-    let sortState = { key: 'InvDate', dir: 'desc' };
-    let charts = {};
-    let renderRaf = 0;
-    let searchTimer = 0;
+    let allRows = [], franchiseMap = new Map(), extraRows = [], extraHeaders = [], extraMap = new Map(), extraDateRange = { min: '', max: '', label: '' };
+    let currentFiltered = [], showAllCols = false, sortState = { key: 'InvDate', dir: 'desc' }, charts = {}, renderRaf = 0, searchTimer = 0;
+    let isAdminUnlocked = false, adminStore = loadAdminStore(), draftDesign = cloneDesign(getActiveDesign());
+    let editingCalcIdx = -1, draftCalcFilters = [], filterTarget = 'design', editingFilterIdx = -1, draftFilter = null;
 
     const multiFilters = {
       branch: { containerId: 'ms-branch', label: 'Store / BranchName', allText: 'All stores', field: 'BranchName', source: 'sales', selected: new Set(), selectedNorm: new Set(), options: [] },
@@ -566,687 +484,603 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     const normKey = v => String(v ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const cleanOpt = v => String(v ?? '').replace(/\s+/g, ' ').trim();
-    const toNum = v => {
-      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
-      const n = parseFloat(String(v ?? '').replace(/[^0-9.-]/g, ''));
-      return Number.isFinite(n) ? n : 0;
-    };
+    const toNum = v => { if (typeof v === 'number') return Number.isFinite(v) ? v : 0; const n = parseFloat(String(v ?? '').replace(/[^0-9.-]/g, '')); return Number.isFinite(n) ? n : 0; };
 
-    function formatDisplayDate(isoDate) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(isoDate || '').trim());
-      if (!m) return '';
-      const year = m[1];
-      const monthIdx = parseInt(m[2], 10) - 1;
-      const day = m[3];
-      const mon = MONTHS[monthIdx] || m[2];
-      return `${day}-${mon}'${year}`;
+    function cloneDesign(d) { return JSON.parse(JSON.stringify(d)); }
+    function makeDefaultDesign(id = 'd_right_join', title = 'Sales + EW & CEHA') {
+      return {
+        id, title, joinMode: 'right_join',
+        dimensions: ['BranchName', 'rel:Zone'],
+        values: [{ field: 'Total Value', agg: 'SUM', label: 'SUM Total Value', filterOp: 'none', filterVal1: '', filterVal2: '' }],
+        filters: [],
+        calculated: [{ fieldId: 'qt_wc4bcucpae', name: 'Tax Amount', dataType: 'currency', displayFormat: 'inr', formula: '[Total Value] - [Taxable Value]', filters: [] }]
+      };
     }
+    function loadAdminStore() {
+      try {
+        const raw = localStorage.getItem(ADMIN_DESIGNS_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.designs) && p.designs.length) {
+            p.designs.forEach(d => {
+              d.filters = Array.isArray(d.filters) ? d.filters : [];
+              d.calculated = Array.isArray(d.calculated) ? d.calculated.map(c => ({ ...c, filters: Array.isArray(c.filters) ? c.filters : [] })) : [];
+            });
+            return { enabled: Boolean(p.enabled), activeId: p.activeId || p.designs[0].id, designs: p.designs };
+          }
+        }
+      } catch {}
+      const d1 = makeDefaultDesign(); return { enabled: false, activeId: d1.id, designs: [d1] };
+    }
+    function saveAdminStore() { try { localStorage.setItem(ADMIN_DESIGNS_KEY, JSON.stringify(adminStore)); } catch {} }
+    function getActiveDesign() { return adminStore.designs.find(d => d.id === adminStore.activeId) || adminStore.designs[0]; }
 
+    function parseAnyDateToIso(val) {
+      const s = String(val ?? '').trim(); if (!s) return '';
+      let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      m = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/.exec(s); if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      const d = new Date(s); return (!Number.isNaN(d.getTime()) && d.getFullYear() >= 2000 && d.getFullYear() <= 2100) ? d.toISOString().slice(0, 10) : '';
+    }
+    function formatDisplayDate(isoDate) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(isoDate || '').trim()); return m ? `${m[3]}-${MONTHS[parseInt(m[2], 10) - 1] || m[2]}'${m[1]}` : ''; }
+    function computeExtraDateRange(payload, rows, headers) {
+      let minD = '', maxD = '';
+      if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+        const pFrom = parseAnyDateToIso(payload.fromDate || payload.startDate || payload.dateFrom || payload.from);
+        const pTo = parseAnyDateToIso(payload.toDate || payload.endDate || payload.dateTo || payload.to);
+        if (pFrom) minD = pFrom; if (pTo) maxD = pTo;
+      }
+      const dateCols = headers.filter(h => /date|from|to|period|range|day/i.test(h)), scanCols = dateCols.length ? dateCols : headers;
+      rows.forEach(r => scanCols.forEach(c => { const iso = parseAnyDateToIso(r[c]); if (!iso) return; if (!minD || iso < minD) minD = iso; if (!maxD || iso > maxD) maxD = iso; }));
+      const fText = formatDisplayDate(minD), tText = formatDisplayDate(maxD);
+      extraDateRange = { min: minD, max: maxD, label: (fText && tText) ? (fText === tText ? fText : `From ${fText} to ${tText}`) : (fText || tText || '') };
+    }
     function updateHeaderDateRange(rows) {
-      const el = document.getElementById('headerDateRange');
-      const fromInput = document.getElementById('fromDate').value;
-      const toInput = document.getElementById('toDate').value;
-
-      let minD = '';
-      let maxD = '';
-
-      for (let i = 0; i < rows.length; i++) {
-        const d = rows[i].InvDate;
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
-        if (!minD || d < minD) minD = d;
-        if (!maxD || d > maxD) maxD = d;
-      }
-
-      const startIso = fromInput || minD;
-      const endIso = toInput || maxD;
-      const fText = formatDisplayDate(startIso);
-      const tText = formatDisplayDate(endIso);
-
-      if (fText && tText) {
-        el.textContent = fText === tText ? `Date: ${fText}` : `From ${fText} to ${tText}`;
-      } else if (fText || tText) {
-        el.textContent = `Date: ${fText || tText}`;
-      } else {
-        el.textContent = 'All Dates';
-      }
+      const el = document.getElementById('headerDateRange'), fromInput = document.getElementById('fromDate').value, toInput = document.getElementById('toDate').value;
+      let minD = '', maxD = '';
+      rows.forEach(r => { const d = r.InvDate; if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return; if (!minD || d < minD) minD = d; if (!maxD || d > maxD) maxD = d; });
+      const fText = formatDisplayDate(fromInput || minD), tText = formatDisplayDate(toInput || maxD);
+      const salesPart = (fText && tText) ? (fText === tText ? `Date: ${fText}` : `From ${fText} to ${tText}`) : (fText || tText || 'All Dates');
+      el.textContent = extraDateRange.label ? `${salesPart} • EW & CEHA: ${extraDateRange.label}` : salesPart;
     }
 
-    function setSelected(cfg, vals) {
-      cfg.selected = new Set(vals);
-      cfg.selectedNorm = new Set([...cfg.selected].map(normKey));
-    }
-
-    function tableToObjects(arr2d) {
-      if (!Array.isArray(arr2d) || arr2d.length < 2 || !Array.isArray(arr2d[0])) return [];
-      const headers = arr2d[0].map(cleanOpt);
-      return arr2d.slice(1).map(row => {
-        const obj = {};
-        headers.forEach((h, i) => { if (h) obj[h] = row[i] ?? ''; });
-        return obj;
-      });
-    }
-
+    function setSelected(cfg, vals) { cfg.selected = new Set(vals); cfg.selectedNorm = new Set([...cfg.selected].map(normKey)); }
+    function tableToObjects(arr2d) { if (!Array.isArray(arr2d) || arr2d.length < 2 || !Array.isArray(arr2d[0])) return []; const h = arr2d[0].map(cleanOpt); return arr2d.slice(1).map(r => { const o = {}; h.forEach((k, i) => { if (k) o[k] = r[i] ?? ''; }); return o; }); }
     function extractRows(payload) {
       if (Array.isArray(payload)) return (payload.length && Array.isArray(payload[0])) ? tableToObjects(payload) : payload;
       if (!payload || typeof payload !== 'object') return [];
-      if (Array.isArray(payload.headers) && Array.isArray(payload.rows) && payload.rows.length && Array.isArray(payload.rows[0])) {
-        return payload.rows.map(row => {
-          const obj = {};
-          payload.headers.forEach((h, i) => { obj[cleanOpt(h)] = row[i] ?? ''; });
-          return obj;
-        });
-      }
-      for (const k of ['rows', 'data', 'items', 'records', 'values', 'franchises', 'stores']) {
-        if (Array.isArray(payload[k])) return extractRows(payload[k]);
-      }
+      if (Array.isArray(payload.headers) && Array.isArray(payload.rows) && payload.rows.length && Array.isArray(payload.rows[0])) return payload.rows.map(r => { const o = {}; payload.headers.forEach((h, i) => { o[cleanOpt(h)] = r[i] ?? ''; }); return o; });
+      for (const k of ['rows', 'data', 'items', 'records', 'values', 'franchises', 'stores', 'report']) if (Array.isArray(payload[k])) return extractRows(payload[k]);
       return [];
     }
-
     function getLooseField(raw, candidates) {
       if (!raw || typeof raw !== 'object') return '';
       const entries = Object.entries(raw);
-      for (const cand of candidates) {
-        const target = normKey(cand);
-        const exact = entries.find(([k, v]) => normKey(k) === target && v !== undefined && cleanOpt(v) !== '');
-        if (exact) return cleanOpt(exact[1]);
-      }
-      for (const cand of candidates) {
-        const target = normKey(cand);
-        const partial = entries.find(([k, v]) => normKey(k).includes(target) && v !== undefined && cleanOpt(v) !== '');
-        if (partial) return cleanOpt(partial[1]);
-      }
+      for (const c of candidates) { const t = normKey(c), ex = entries.find(([k, v]) => normKey(k) === t && v !== undefined && cleanOpt(v) !== ''); if (ex) return cleanOpt(ex[1]); }
+      for (const c of candidates) { const t = normKey(c), pa = entries.find(([k, v]) => normKey(k).includes(t) && v !== undefined && cleanOpt(v) !== ''); if (pa) return cleanOpt(pa[1]); }
       return '';
     }
-
     function normalizeRow(raw, idx) {
-      if (Array.isArray(raw)) {
-        const obj = {};
-        ALL_HEADERS.forEach((h, i) => obj[h] = raw[i] ?? '');
-        raw = obj;
-      }
-      const get = (h, extra = []) => (raw[h] !== undefined && cleanOpt(raw[h]) !== '') ? cleanOpt(raw[h]) : getLooseField(raw, [h, ...extra]);
+      if (Array.isArray(raw)) { const o = {}; ALL_HEADERS.forEach((h, i) => o[h] = raw[i] ?? ''); raw = o; }
+      const get = (h, ex = []) => (raw[h] !== undefined && cleanOpt(raw[h]) !== '') ? cleanOpt(raw[h]) : getLooseField(raw, [h, ...ex]);
       const row = {
-        '#': raw['#'] ?? (idx + 1),
-        'InvNo': get('InvNo', ['Invoice', 'Inv No']),
-        'InvDate': String(get('InvDate', ['Date', 'Inv Date'])).slice(0, 10),
-        'Branch': get('Branch', ['Branch Code']),
-        'BranchName': get('BranchName', ['Branch Name', 'Store Name', 'Store']),
-        'Customer Group': get('Customer Group', ['CustomerGroup']),
-        'Cus_Code': get('Cus_Code', ['Customer Code']),
-        'Cus_Name': get('Cus_Name', ['Customer Name']),
-        'Brand': get('Brand'),
-        'Item_Group': get('Item_Group', ['Item Group']),
-        'Item No.': get('Item No.', ['Item No', 'ItemCode']),
-        'Item/Service Description': get('Item/Service Description', ['Item Description', 'Description']),
-        'ProdDesc': get('ProdDesc', ['Prod Desc']),
-        'CharDesc': get('CharDesc', ['Char Desc']),
-        'Capacity': get('Capacity'),
-        'Specification': get('Specification'),
-        'EOL': get('EOL'),
-        'Quantity': toNum(get('Quantity', ['Qty'])),
-        'Taxable Value': toNum(get('Taxable Value', ['TaxableValue'])),
-        'Total Value': toNum(get('Total Value', ['TotalValue', 'Sales Value'])),
-        'Type': get('Type'),
-        'Sales Employee Name': get('Sales Employee Name', ['Sales Employee', 'Employee'])
+        '#': raw['#'] ?? (idx + 1), 'InvNo': get('InvNo', ['Invoice', 'Inv No']), 'InvDate': String(get('InvDate', ['Date', 'Inv Date'])).slice(0, 10),
+        'Branch': get('Branch', ['Branch Code']), 'BranchName': get('BranchName', ['Branch Name', 'Store Name', 'Store']),
+        'Customer Group': get('Customer Group', ['CustomerGroup']), 'Cus_Code': get('Cus_Code', ['Customer Code']), 'Cus_Name': get('Cus_Name', ['Customer Name']),
+        'Brand': get('Brand'), 'Item_Group': get('Item_Group', ['Item Group']), 'Item No.': get('Item No.', ['Item No', 'ItemCode']),
+        'Item/Service Description': get('Item/Service Description', ['Item Description', 'Description']), 'ProdDesc': get('ProdDesc', ['Prod Desc']),
+        'CharDesc': get('CharDesc', ['Char Desc']), 'Capacity': get('Capacity'), 'Specification': get('Specification'), 'EOL': get('EOL'),
+        'Quantity': toNum(get('Quantity', ['Qty'])), 'Taxable Value': toNum(get('Taxable Value', ['TaxableValue'])), 'Total Value': toNum(get('Total Value', ['TotalValue', 'Sales Value'])),
+        'Type': get('Type'), 'Sales Employee Name': get('Sales Employee Name', ['Sales Employee', 'Employee'])
       };
       row._branchNorm = normKey(row.BranchName);
       row._search = ALL_HEADERS.map(h => row[h]).join(' ').toLowerCase();
       return row;
     }
-
     function buildFranchiseIndex(rawList) {
       franchiseMap = new Map();
-      rawList.forEach((raw) => {
+      rawList.forEach(raw => {
         const obj = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? { ...raw } : { 'FRANCHISES/STORE NAME': String(raw ?? '') };
         const storeName = getLooseField(obj, ['FRANCHISES/STORE NAME', 'FRANCHISE/STORE NAME', 'Franchises/Store Name', 'FRANCHISES', 'STORE NAME', 'BranchName', 'Branch']);
         if (!storeName) return;
-        const key = normKey(storeName);
-        if (franchiseMap.has(key)) return;
-        franchiseMap.set(key, {
-          'FRANCHISES/STORE NAME': storeName,
-          Zone: getLooseField(obj, ['BRANCH', 'Zone', 'Region']),
-          RetailManager: getLooseField(obj, ['Retail . Manager', 'Retail. Manager', 'Retail Manager', 'Retail_Manager']),
-          StoreManager: getLooseField(obj, ['STORE MANAGER / FRANCHISES OWNER', 'STORE MANAGER', 'FRANCHISES OWNER', 'Store Manager'])
-        });
+        const key = normKey(storeName); if (franchiseMap.has(key)) return;
+        franchiseMap.set(key, { 'FRANCHISES/STORE NAME': storeName, Zone: getLooseField(obj, ['BRANCH', 'Zone', 'Region']), RetailManager: getLooseField(obj, ['Retail . Manager', 'Retail. Manager', 'Retail Manager', 'Retail_Manager']), StoreManager: getLooseField(obj, ['STORE MANAGER / FRANCHISES OWNER', 'STORE MANAGER', 'FRANCHISES OWNER', 'Store Manager']) });
       });
       attachRelationsToRows();
     }
-
+    function getExtraStoreName(row) { return getLooseField(row, ['Store Name', 'StoreName', 'Store', 'BranchName', 'Branch Name', 'FRANCHISES/STORE NAME']); }
     function attachRelationsToRows() {
       allRows.forEach(r => {
         const linked = r._branchNorm ? (franchiseMap.get(r._branchNorm) || null) : null;
-        r._rel = linked;
-        r._zone = linked ? cleanOpt(linked.Zone) : '';
-        r._retailMgr = linked ? cleanOpt(linked.RetailManager) : '';
-        r._storeMgr = linked ? cleanOpt(linked.StoreManager) : '';
+        const ewRow = r._branchNorm ? (extraMap.get(r._branchNorm) || null) : null;
+        r._rel = linked; r._ew = ewRow;
+        r._zone = linked ? cleanOpt(linked.Zone) : ''; r._retailMgr = linked ? cleanOpt(linked.RetailManager) : ''; r._storeMgr = linked ? cleanOpt(linked.StoreManager) : '';
         r._searchFull = linked ? (r._search + ' ' + r._zone + ' ' + r._retailMgr + ' ' + r._storeMgr).toLowerCase() : r._search;
-        r._norm = {
-          BranchName: normKey(r.BranchName),
-          Zone: normKey(r._zone),
-          RetailManager: normKey(r._retailMgr),
-          StoreManager: normKey(r._storeMgr),
-          'Sales Employee Name': normKey(r['Sales Employee Name']),
-          Brand: normKey(r.Brand),
-          Item_Group: normKey(r.Item_Group),
-          ProdDesc: normKey(r.ProdDesc),
-          CharDesc: normKey(r.CharDesc),
-          EOL: normKey(r.EOL)
-        };
+        r._norm = { BranchName: normKey(r.BranchName), Zone: normKey(r._zone), RetailManager: normKey(r._retailMgr), StoreManager: normKey(r._storeMgr), 'Sales Employee Name': normKey(r['Sales Employee Name']), Brand: normKey(r.Brand), Item_Group: normKey(r.Item_Group), ProdDesc: normKey(r.ProdDesc), CharDesc: normKey(r.CharDesc), EOL: normKey(r.EOL) };
       });
     }
-
-    function getFilterNormValue(row, cfg) {
-      return row._norm?.[cfg.field] ?? normKey(cfg.source === 'relation' ? row._rel?.[cfg.field] : row[cfg.field]);
-    }
-
-    function getFilterDisplayValue(row, cfg) {
-      if (cfg.field === 'Zone') return row._zone || '';
-      if (cfg.field === 'RetailManager') return row._retailMgr || '';
-      if (cfg.field === 'StoreManager') return row._storeMgr || '';
-      return row[cfg.field] || '';
-    }
-
-    function scheduleUpdate(rebuildOptions = true) {
-      if (renderRaf) cancelAnimationFrame(renderRaf);
-      renderRaf = requestAnimationFrame(() => {
-        if (rebuildOptions) syncCascadingFilters();
-        render();
-      });
-    }
-
-    function positionMenu(msEl) {
-      const menu = msEl.querySelector('.ms-menu');
-      if (!menu) return;
-      menu.classList.remove('align-right');
-      if (window.innerWidth <= 640) return;
-      const rect = msEl.getBoundingClientRect();
-      if (rect.left + 320 > window.innerWidth - 12) menu.classList.add('align-right');
-    }
+    function getFilterNormValue(row, cfg) { return row._norm?.[cfg.field] ?? normKey(cfg.source === 'relation' ? row._rel?.[cfg.field] : row[cfg.field]); }
+    function getFilterDisplayValue(row, cfg) { return cfg.field === 'Zone' ? (row._zone || '') : cfg.field === 'RetailManager' ? (row._retailMgr || '') : cfg.field === 'StoreManager' ? (row._storeMgr || '') : (row[cfg.field] || ''); }
+    function scheduleUpdate(rebuildOptions = true) { if (renderRaf) cancelAnimationFrame(renderRaf); renderRaf = requestAnimationFrame(() => { if (rebuildOptions) syncCascadingFilters(); render(); }); }
+    function positionMenu(msEl) { const menu = msEl.querySelector('.ms-menu'); if (!menu) return; menu.classList.remove('align-right'); if (window.innerWidth > 640 && msEl.getBoundingClientRect().left + 320 > window.innerWidth - 12) menu.classList.add('align-right'); }
 
     function initMultiSelects() {
       Object.entries(multiFilters).forEach(([key, cfg]) => {
         const host = document.getElementById(cfg.containerId);
-        host.innerHTML = `
-          <label>${esc(cfg.label)}</label>
-          <div class="ms" data-ms="${key}">
-            <button type="button" class="ms-btn">
-              <span class="ms-label">${esc(cfg.allText)}</span>
-              <span class="ms-badge" style="display:none">0</span>
-              <span class="ms-caret">▾</span>
-            </button>
-            <div class="ms-backdrop"></div>
-            <div class="ms-menu">
-              <input type="text" class="ms-search" placeholder="Search ${esc(cfg.label.toLowerCase())}..." />
-              <div class="ms-actions">
-                <button type="button" class="btn-secondary ms-all">Select all</button>
-                <button type="button" class="btn-secondary ms-clear">Clear</button>
-              </div>
-              <div class="ms-list"></div>
-            </div>
-          </div>
-        `;
-
-        const msEl = host.querySelector('.ms');
-        const btn = host.querySelector('.ms-btn');
-        const backdrop = host.querySelector('.ms-backdrop');
-        const search = host.querySelector('.ms-search');
-        const list = host.querySelector('.ms-list');
-
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          document.querySelectorAll('.ms.open').forEach(el => { if (el !== msEl) el.classList.remove('open'); });
-          msEl.classList.toggle('open');
-          if (msEl.classList.contains('open')) {
-            positionMenu(msEl);
-            search.value = '';
-            renderMultiOptions(key);
-            if (window.innerWidth > 640) search.focus();
-          }
-        });
-
-        backdrop.addEventListener('click', () => msEl.classList.remove('open'));
+        host.innerHTML = `<label>${esc(cfg.label)}</label><div class="ms" data-ms="${key}"><button type="button" class="ms-btn"><span class="ms-label">${esc(cfg.allText)}</span><span class="ms-badge" style="display:none">0</span><span class="ms-caret">▾</span></button><div class="ms-menu"><input type="text" class="ms-search" placeholder="Search..." /><div class="ms-actions"><button type="button" class="btn-secondary ms-all">Select all</button><button type="button" class="btn-secondary ms-clear">Clear</button></div><div class="ms-list"></div></div></div>`;
+        const msEl = host.querySelector('.ms'), btn = host.querySelector('.ms-btn'), search = host.querySelector('.ms-search'), list = host.querySelector('.ms-list');
+        btn.addEventListener('click', e => { e.stopPropagation(); document.querySelectorAll('.ms.open').forEach(el => { if (el !== msEl) el.classList.remove('open'); }); msEl.classList.toggle('open'); if (msEl.classList.contains('open')) { positionMenu(msEl); search.value = ''; renderMultiOptions(key); search.focus(); } });
         search.addEventListener('input', () => renderMultiOptions(key));
-
-        host.querySelector('.ms-all').addEventListener('click', () => {
-          const q = search.value.trim().toLowerCase();
-          const next = new Set(cfg.selected);
-          cfg.options.filter(v => v.toLowerCase().includes(q)).forEach(v => next.add(v));
-          setSelected(cfg, next);
-          scheduleUpdate(true);
-        });
-
-        host.querySelector('.ms-clear').addEventListener('click', () => {
-          cfg.selected.clear();
-          cfg.selectedNorm.clear();
-          scheduleUpdate(true);
-        });
-
-        list.addEventListener('change', (e) => {
-          const cb = e.target.closest('input[type="checkbox"]');
-          if (!cb) return;
-          const val = cb.dataset.val;
-          const nk = normKey(val);
-          if (cb.checked) { cfg.selected.add(val); cfg.selectedNorm.add(nk); }
-          else { cfg.selected.delete(val); cfg.selectedNorm.delete(nk); }
-          scheduleUpdate(true);
-        });
+        host.querySelector('.ms-all').addEventListener('click', () => { const q = search.value.trim().toLowerCase(), next = new Set(cfg.selected); cfg.options.filter(v => v.toLowerCase().includes(q)).forEach(v => next.add(v)); setSelected(cfg, next); scheduleUpdate(true); });
+        host.querySelector('.ms-clear').addEventListener('click', () => { cfg.selected.clear(); cfg.selectedNorm.clear(); scheduleUpdate(true); });
+        list.addEventListener('change', e => { const cb = e.target.closest('input[type="checkbox"]'); if (!cb) return; const nk = normKey(cb.dataset.val); if (cb.checked) { cfg.selected.add(cb.dataset.val); cfg.selectedNorm.add(nk); } else { cfg.selected.delete(cb.dataset.val); cfg.selectedNorm.delete(nk); } scheduleUpdate(true); });
       });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.ms')) document.querySelectorAll('.ms.open').forEach(el => el.classList.remove('open'));
-      });
-      window.addEventListener('resize', () => {
-        const openMs = document.querySelector('.ms.open');
-        if (openMs) positionMenu(openMs);
-      });
+      document.addEventListener('click', e => { if (!e.target.closest('.ms')) document.querySelectorAll('.ms.open').forEach(el => el.classList.remove('open')); });
     }
-
     function renderMultiOptions(key) {
-      const cfg = multiFilters[key];
-      const host = document.getElementById(cfg.containerId);
-      const q = host.querySelector('.ms-search').value.trim().toLowerCase();
-      const filtered = (cfg.options || []).filter(v => v && v.toLowerCase().includes(q));
-      const listEl = host.querySelector('.ms-list');
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="meta-line" style="padding:8px">No matches</div>`;
-        return;
-      }
-
+      const cfg = multiFilters[key], host = document.getElementById(cfg.containerId), q = host.querySelector('.ms-search').value.trim().toLowerCase();
+      const filtered = (cfg.options || []).filter(v => v && v.toLowerCase().includes(q)), listEl = host.querySelector('.ms-list');
+      if (!filtered.length) { listEl.innerHTML = `<div class="meta-line" style="padding:8px">No matches</div>`; return; }
       const frag = document.createDocumentFragment();
-      filtered.forEach(v => {
-        const checked = cfg.selectedNorm.has(normKey(v));
-        const lbl = document.createElement('label');
-        lbl.className = 'ms-item' + (checked ? ' is-checked' : '');
-        lbl.title = v;
-
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.dataset.val = v;
-        cb.checked = checked;
-
-        const span = document.createElement('span');
-        span.className = 'ms-opt-text';
-        span.textContent = v;
-
-        lbl.append(cb, span);
-        frag.appendChild(lbl);
-      });
+      filtered.forEach(v => { const checked = cfg.selectedNorm.has(normKey(v)), lbl = document.createElement('label'); lbl.className = 'ms-item' + (checked ? ' is-checked' : ''); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.val = v; cb.checked = checked; const span = document.createElement('span'); span.className = 'ms-opt-text'; span.textContent = v; lbl.append(cb, span); frag.appendChild(lbl); });
       listEl.replaceChildren(frag);
     }
-
     function updateMultiButton(key) {
-      const cfg = multiFilters[key];
-      const host = document.getElementById(cfg.containerId);
-      const label = host.querySelector('.ms-label');
-      const badge = host.querySelector('.ms-badge');
-      const count = cfg.selected.size;
-
-      if (count === 0) {
-        label.textContent = cfg.allText;
-        badge.style.display = 'none';
-      } else if (count === 1) {
-        label.textContent = [...cfg.selected][0];
-        badge.style.display = 'none';
-      } else {
-        label.textContent = `${count} selected`;
-        badge.textContent = count;
-        badge.style.display = 'inline-block';
-      }
+      const cfg = multiFilters[key], host = document.getElementById(cfg.containerId), label = host.querySelector('.ms-label'), badge = host.querySelector('.ms-badge'), count = cfg.selected.size;
+      if (count === 0) { label.textContent = cfg.allText; badge.style.display = 'none'; } else if (count === 1) { label.textContent = [...cfg.selected][0]; badge.style.display = 'none'; } else { label.textContent = `${count} selected`; badge.textContent = count; badge.style.display = 'inline-block'; }
     }
-
     function syncCascadingFilters() {
-      const from = document.getElementById('fromDate').value;
-      const to = document.getElementById('toDate').value;
-      const q = document.getElementById('searchBox').value.trim().toLowerCase();
-
-      const baseRows = allRows.filter(r => {
-        if (from && r.InvDate < from) return false;
-        if (to && r.InvDate > to) return false;
-        if (q && !(r._searchFull || r._search).includes(q)) return false;
-        return true;
-      });
-
+      const from = document.getElementById('fromDate').value, to = document.getElementById('toDate').value, q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const baseRows = allRows.filter(r => (!from || r.InvDate >= from) && (!to || r.InvDate <= to) && (!q || (r._searchFull || r._search).includes(q)));
       const activeEntries = Object.entries(multiFilters).filter(([, c]) => c.selectedNorm.size > 0);
-
       Object.entries(multiFilters).forEach(([key, cfg]) => {
-        const otherActive = activeEntries.filter(([k]) => k !== key);
-        const seen = new Map();
-
-        for (let i = 0; i < baseRows.length; i++) {
-          const r = baseRows[i];
-          let ok = true;
-          for (let j = 0; j < otherActive.length; j++) {
-            const [, otherCfg] = otherActive[j];
-            if (!otherCfg.selectedNorm.has(getFilterNormValue(r, otherCfg))) { ok = false; break; }
-          }
-          if (!ok) continue;
-          const nk = getFilterNormValue(r, cfg);
-          if (nk && !seen.has(nk)) seen.set(nk, getFilterDisplayValue(r, cfg));
-        }
-
-        const vals = [...seen.values()].sort((a, b) => a.localeCompare(b));
-        cfg.options = vals;
-        const kept = [...cfg.selected].filter(v => seen.has(normKey(v)));
-        setSelected(cfg, kept);
+        const otherActive = activeEntries.filter(([k]) => k !== key), seen = new Map();
+        baseRows.forEach(r => { if (otherActive.some(([, c]) => !c.selectedNorm.has(getFilterNormValue(r, c)))) return; const nk = getFilterNormValue(r, cfg); if (nk && !seen.has(nk)) seen.set(nk, getFilterDisplayValue(r, cfg)); });
+        cfg.options = [...seen.values()].sort((a, b) => a.localeCompare(b));
+        setSelected(cfg, [...cfg.selected].filter(v => seen.has(normKey(v))));
         updateMultiButton(key);
-
         if (document.querySelector(`.ms[data-ms="${key}"].open`)) renderMultiOptions(key);
       });
     }
-
     function renderChips() {
       const chips = [];
-      Object.entries(multiFilters).forEach(([key, cfg]) => {
-        cfg.selected.forEach(val => {
-          chips.push(`<span class="chip">${esc(cfg.label)}: ${esc(val)} <button type="button" data-key="${key}" data-val="${esc(val)}">×</button></span>`);
-        });
-      });
-      const container = document.getElementById('activeChips');
-      container.innerHTML = chips.join('');
-      container.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cfg = multiFilters[btn.dataset.key];
-          cfg.selected.delete(btn.dataset.val);
-          cfg.selectedNorm.delete(normKey(btn.dataset.val));
-          scheduleUpdate(true);
-        });
-      });
+      Object.entries(multiFilters).forEach(([key, cfg]) => cfg.selected.forEach(val => chips.push(`<span class="chip">${esc(cfg.label)}: ${esc(val)} <button type="button" data-key="${key}" data-val="${esc(val)}">×</button></span>`)));
+      const c = document.getElementById('activeChips'); c.innerHTML = chips.join('');
+      c.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => { const cfg = multiFilters[btn.dataset.key]; cfg.selected.delete(btn.dataset.val); cfg.selectedNorm.delete(normKey(btn.dataset.val)); scheduleUpdate(true); }));
     }
-
     function getFilteredRows() {
-      const from = document.getElementById('fromDate').value;
-      const to = document.getElementById('toDate').value;
-      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const from = document.getElementById('fromDate').value, to = document.getElementById('toDate').value, q = document.getElementById('searchBox').value.trim().toLowerCase();
       const active = Object.values(multiFilters).filter(c => c.selectedNorm.size > 0);
-
-      const out = [];
-      for (let i = 0; i < allRows.length; i++) {
-        const r = allRows[i];
-        if (from && r.InvDate < from) continue;
-        if (to && r.InvDate > to) continue;
-        if (q && !(r._searchFull || r._search).includes(q)) continue;
-        let ok = true;
-        for (let j = 0; j < active.length; j++) {
-          if (!active[j].selectedNorm.has(getFilterNormValue(r, active[j]))) { ok = false; break; }
-        }
-        if (ok) out.push(r);
-      }
-      return out;
+      return allRows.filter(r => (!from || r.InvDate >= from) && (!to || r.InvDate <= to) && (!q || (r._searchFull || r._search).includes(q)) && active.every(c => c.selectedNorm.has(getFilterNormValue(r, c))));
     }
-
-    function sumBy(rows, key) {
-      const map = new Map();
-      for (let i = 0; i < rows.length; i++) {
-        const k = String(rows[i][key] || 'Unknown').trim();
-        map.set(k, (map.get(k) || 0) + (rows[i]['Total Value'] || 0));
-      }
-      return [...map.entries()].sort((a, b) => b[1] - a[1]);
-    }
-
+    function sumBy(rows, key) { const map = new Map(); rows.forEach(r => { const k = String(r[key] || 'Unknown').trim(); map.set(k, (map.get(k) || 0) + (r['Total Value'] || 0)); }); return [...map.entries()].sort((a, b) => b[1] - a[1]); }
     function upsertTrendChart(labels, data) {
-      if (!charts.trend) {
-        const ctx = document.getElementById('trendChart').getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, 0, 240);
-        grad.addColorStop(0, 'rgba(45, 88, 167, 0.28)');
-        grad.addColorStop(1, 'rgba(122, 193, 67, 0.03)');
-        charts.trend = new Chart(ctx, {
-          type: 'line',
-          data: { labels, datasets: [{ data, borderColor: '#2d58a7', backgroundColor: grad, fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 2, pointHoverRadius: 5, pointBackgroundColor: '#7ac143' }] },
-          options: {
-            responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
-            scales: {
-              x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, font: { size: 10 } } },
-              y: { grid: { color: '#edf3fc' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
-            }
-          }
-        });
-        return;
-      }
-      charts.trend.data.labels = labels;
-      charts.trend.data.datasets[0].data = data;
-      charts.trend.update('none');
+      if (!charts.trend) { const ctx = document.getElementById('trendChart').getContext('2d'), grad = ctx.createLinearGradient(0, 0, 0, 240); grad.addColorStop(0, 'rgba(45,88,167,0.28)'); grad.addColorStop(1, 'rgba(122,193,67,0.03)'); charts.trend = new Chart(ctx, { type: 'line', data: { labels, datasets: [{ data, borderColor: '#2d58a7', backgroundColor: grad, fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 2, pointBackgroundColor: '#7ac143' }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, font: { size: 10 } } }, y: { grid: { color: '#edf3fc' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } } } } }); return; }
+      charts.trend.data.labels = labels; charts.trend.data.datasets[0].data = data; charts.trend.update('none');
     }
-
     function upsertBarChart(id, labels, data, palette) {
       const colors = labels.map((_, i) => palette[i % palette.length]);
-      if (!charts[id]) {
-        charts[id] = new Chart(document.getElementById(id), {
-          type: 'bar',
-          data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 7, maxBarThickness: 38 }] },
-          options: {
-            responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
-            scales: {
-              x: { grid: { display: false }, ticks: { maxRotation: 40, minRotation: 30, font: { size: 10 } } },
-              y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
-            }
-          }
-        });
-        return;
-      }
-      charts[id].data.labels = labels;
-      charts[id].data.datasets[0].data = data;
-      charts[id].data.datasets[0].backgroundColor = colors;
-      charts[id].update('none');
+      if (!charts[id]) { charts[id] = new Chart(document.getElementById(id), { type: 'bar', data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 7, maxBarThickness: 38 }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 40, minRotation: 30, font: { size: 10 } } }, y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } } } } }); return; }
+      charts[id].data.labels = labels; charts[id].data.datasets[0].data = data; charts[id].data.datasets[0].backgroundColor = colors; charts[id].update('none');
     }
-
     function getRowColValue(row, key) {
       if (key === 'rel:Zone') return row._zone || '-';
       if (key === 'rel:RetailManager') return row._retailMgr || '-';
       if (key === 'rel:StoreManager') return row._storeMgr || '-';
+      if (key.startsWith('ew:')) return row._ew?.[key.slice(3)] ?? '-';
       return row[key];
     }
-
-    function getSortedRows(rows) {
-      const { key, dir } = sortState;
-      const mult = dir === 'asc' ? 1 : -1;
-      return [...rows].sort((a, b) => {
-        const va = getRowColValue(a, key);
-        const vb = getRowColValue(b, key);
-        if (NUMERIC_KEYS.has(key)) return (toNum(va) - toNum(vb)) * mult;
-        return String(va ?? '').localeCompare(String(vb ?? '')) * mult;
-      });
-    }
-
-    function getAllCols() {
-      const relCols = [
-        { key: 'rel:Zone', label: 'ZONE (BRANCH)', align: 'left' },
-        { key: 'rel:RetailManager', label: 'RETAIL MANAGER', align: 'left' },
-        { key: 'rel:StoreManager', label: 'STORE MANAGER', align: 'left' }
-      ];
-      return [
-        ...ALL_HEADERS.map(h => ({ key: h, label: h.toUpperCase(), align: NUMERIC_KEYS.has(h) ? 'right' : 'left', currency: CURRENCY_KEYS.has(h) })),
-        ...relCols
-      ];
-    }
-
+    function getSortedRows(rows) { const { key, dir } = sortState, mult = dir === 'asc' ? 1 : -1; return [...rows].sort((a, b) => NUMERIC_KEYS.has(key) ? (toNum(getRowColValue(a, key)) - toNum(getRowColValue(b, key))) * mult : String(getRowColValue(a, key) ?? '').localeCompare(String(getRowColValue(b, key) ?? '')) * mult); }
+    function getAllCols() { return [...ALL_HEADERS.map(h => ({ key: h, label: h.toUpperCase(), align: NUMERIC_KEYS.has(h) ? 'right' : 'left', currency: CURRENCY_KEYS.has(h) })), { key: 'rel:Zone', label: 'ZONE (BRANCH)', align: 'left' }, { key: 'rel:RetailManager', label: 'RETAIL MANAGER', align: 'left' }, { key: 'rel:StoreManager', label: 'STORE MANAGER', align: 'left' }]; }
     function renderTable(rows) {
       const cols = showAllCols ? getAllCols() : BASE_COMPACT_COLS;
+      document.getElementById('thead').innerHTML = `<tr>${cols.map(c => `<th class="${c.align === 'right' ? 'num' : ''}" data-key="${esc(c.key)}">${esc(c.label)}<span class="sort-ind">${sortState.key === c.key ? (sortState.dir === 'asc' ? '▲' : '▼') : '⇅'}</span></th>`).join('')}</tr>`;
+      document.querySelectorAll('#thead th').forEach(th => th.addEventListener('click', () => { const key = th.dataset.key; sortState = sortState.key === key ? { key, dir: sortState.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: NUMERIC_KEYS.has(key) ? 'desc' : 'asc' }; renderTable(currentFiltered); }));
+      const sorted = getSortedRows(rows), frag = document.createDocumentFragment();
+      sorted.forEach(r => { const tr = document.createElement('tr'); tr.innerHTML = cols.map(c => { const raw = getRowColValue(r, c.key), text = c.currency ? fmtINR(raw) : (NUMERIC_KEYS.has(c.key) ? fmtNum(raw) : raw); return `<td class="${c.align === 'right' ? 'num' : ''}">${esc(text)}</td>`; }).join(''); frag.appendChild(tr); });
+      document.getElementById('tbody').replaceChildren(frag);
+      document.getElementById('tableSub').textContent = `Showing all ${fmtNum(rows.length)} matching rows`;
+      document.getElementById('toggleColsBtn').textContent = showAllCols ? `Compact view (${BASE_COMPACT_COLS.length} cols)` : `Show all ${getAllCols().length} cols`;
+    }
+    function setExtraData(payload) {
+      let headers = Array.isArray(payload?.headers) ? payload.headers.map(cleanOpt).filter(Boolean) : [];
+      const rows = extractRows(payload).map((r, i) => { if (Array.isArray(r)) { const o = {}, cols = headers.length ? headers : r.map((_, idx) => `Col ${idx + 1}`); cols.forEach((h, idx) => { o[h] = r[idx] ?? ''; }); return o; } return (r && typeof r === 'object') ? r : { Value: String(r ?? ''), Row: i + 1 }; });
+      if (!headers.length && rows.length) { const ks = new Set(); rows.forEach(r => Object.keys(r).forEach(k => ks.add(k))); headers = [...ks]; }
+      extraHeaders = headers; extraRows = rows; extraMap = new Map();
+      rows.forEach(r => { const key = normKey(getExtraStoreName(r)); if (key && !extraMap.has(key)) extraMap.set(key, r); });
+      computeExtraDateRange(payload, rows, headers); attachRelationsToRows();
+    }
+    function buildCombinedRightJoinRows(salesRows) {
+      if (!extraMap.size) return salesRows;
+      const present = new Set(salesRows.map(r => r._branchNorm).filter(Boolean)), rightOnly = [];
+      extraMap.forEach((ewRow, key) => {
+        if (present.has(key)) return;
+        const linked = franchiseMap.get(key) || null;
+        const row = normalizeRow({ '#': '-', InvNo: '-', InvDate: extraDateRange.max || extraDateRange.min || '', BranchName: getExtraStoreName(ewRow) || key, Quantity: 0, 'Taxable Value': 0, 'Total Value': 0 }, rightOnly.length);
+        row._rel = linked; row._ew = ewRow; row._zone = linked ? cleanOpt(linked.Zone) : ''; row._retailMgr = linked ? cleanOpt(linked.RetailManager) : ''; row._storeMgr = linked ? cleanOpt(linked.StoreManager) : '';
+        rightOnly.push(row);
+      });
+      return salesRows.concat(rightOnly);
+    }
 
-      document.getElementById('thead').innerHTML = `
-        <tr>${cols.map(c => {
-          const active = sortState.key === c.key;
-          const ind = active ? (sortState.dir === 'asc' ? '▲' : '▼') : '⇅';
-          return `<th class="${c.align === 'right' ? 'num' : ''}" data-key="${esc(c.key)}">${esc(c.label)}<span class="sort-ind">${ind}</span></th>`;
-        }).join('')}</tr>
-      `;
+    function matchClause(row, cl) {
+      const rawVal = normKey(getRowColValue(row, cl.field) ?? row[cl.field] ?? '');
+      const vals = (cl.values || []).map(v => normKey(v)).filter(Boolean);
+      if (!vals.length) return true;
+      let hit = false;
+      if (cl.op === 'eq' || cl.op === 'in') hit = vals.includes(rawVal);
+      else if (cl.op === 'neq') hit = !vals.includes(rawVal);
+      else if (cl.op === 'contains') hit = vals.some(v => rawVal.includes(v));
+      else if (cl.op === 'starts') hit = vals.some(v => rawVal.startsWith(v));
+      return cl.mode === 'exclude' ? !hit : hit;
+    }
+    function passesDimensionFilters(row, filters) {
+      if (!filters || !filters.length) return true;
+      return filters.every(f => {
+        const clauses = f.clauses || []; if (!clauses.length) return true;
+        let acc = matchClause(row, clauses[0]);
+        for (let i = 1; i < clauses.length; i++) { const nextHit = matchClause(row, clauses[i]); acc = (clauses[i - 1].logic || 'AND') === 'OR' ? (acc || nextHit) : (acc && nextHit); }
+        return acc;
+      });
+    }
+    function evalFormula(formula, scope) {
+      if (!formula) return 0;
+      const expr = String(formula).replace(/\[([^\]]+)\]/g, (_, rawKey) => {
+        const k = rawKey.trim();
+        const val = scope[k] ?? scope[normKey(k)] ?? scope[k.replace(/^ew:/i, '')] ?? scope[normKey(k.replace(/^ew:/i, ''))] ?? 0;
+        return String(toNum(val));
+      });
+      if (!/^[0-9+\-*/().\s]+$/.test(expr)) return 0;
+      try { const res = Function(`"use strict"; return (${expr});`)(); return Number.isFinite(res) ? res : 0; } catch { return 0; }
+    }
+    function formatCalcVal(val, calc) {
+      if (calc.displayFormat === 'inr' || calc.dataType === 'currency') return fmtINR(val);
+      if (calc.displayFormat === 'decimal2') return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val || 0);
+      if (calc.dataType === 'percent') return `${(val || 0).toFixed(2)}%`;
+      return fmtNum(val);
+    }
+    function passesValueFilter(val, vCfg) {
+      const op = vCfg.filterOp || 'none'; if (op === 'none') return true;
+      const v1 = toNum(vCfg.filterVal1), v2 = toNum(vCfg.filterVal2);
+      if (op === 'gt') return val > v1; if (op === 'gte') return val >= v1; if (op === 'lt') return val < v1; if (op === 'lte') return val <= v1;
+      if (op === 'eq') return val === v1; if (op === 'neq') return val !== v1; if (op === 'between') return val >= Math.min(v1, v2) && val <= Math.max(v1, v2);
+      return true;
+    }
 
-      document.querySelectorAll('#thead th').forEach(th => {
-        th.addEventListener('click', () => {
-          const key = th.dataset.key;
-          if (sortState.key === key) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
-          else sortState = { key, dir: NUMERIC_KEYS.has(key) ? 'desc' : 'asc' };
-          renderTable(currentFiltered);
-        });
+    function computeGroupValue(groupRows, vCfg, isExtraOnly) {
+      const field = vCfg.field;
+      const isStoreMetric = isExtraOnly || field.startsWith('ew:');
+      if (!isStoreMetric) {
+        const nums = groupRows.map(r => toNum(getRowColValue(r, field) ?? r[field]));
+        if (vCfg.agg === 'SUM') return nums.reduce((a, b) => a + b, 0);
+        if (vCfg.agg === 'AVG') return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+        if (vCfg.agg === 'COUNT') return groupRows.length;
+        if (vCfg.agg === 'MIN') return nums.length ? Math.min(...nums) : 0;
+        if (vCfg.agg === 'MAX') return nums.length ? Math.max(...nums) : 0;
+        return 0;
+      }
+      const byStore = new Map();
+      groupRows.forEach((r, idx) => {
+        const sk = r._branchNorm || normKey(getExtraStoreName(r)) || `__row_${idx}`;
+        if (!byStore.has(sk)) {
+          const rawVal = isExtraOnly ? r[field] : r._ew?.[field.slice(3)];
+          byStore.set(sk, toNum(rawVal));
+        }
+      });
+      const nums = [...byStore.values()];
+      if (vCfg.agg === 'SUM') return nums.reduce((a, b) => a + b, 0);
+      if (vCfg.agg === 'AVG') return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+      if (vCfg.agg === 'COUNT') return nums.length;
+      if (vCfg.agg === 'MIN') return nums.length ? Math.min(...nums) : 0;
+      if (vCfg.agg === 'MAX') return nums.length ? Math.max(...nums) : 0;
+      return 0;
+    }
+
+    function buildFormulaScope(rows, baseScope, isExtraOnly) {
+      const scope = {};
+      Object.entries(baseScope || {}).forEach(([k, v]) => { scope[k] = v; scope[normKey(k)] = v; });
+      const fields = [...ALL_HEADERS, ...extraHeaders.map(h => 'ew:' + h)];
+      fields.forEach(f => {
+        const val = computeGroupValue(rows, { field: f, agg: 'SUM' }, isExtraOnly);
+        scope[f] = val; scope[normKey(f)] = val;
+        if (f.startsWith('ew:')) { const bare = f.slice(3); scope[bare] = val; scope[normKey(bare)] = val; }
+      });
+      return scope;
+    }
+
+    function renderDesignTabs() {
+      const tabsEl = document.getElementById('designTabs');
+      tabsEl.innerHTML = adminStore.designs.map(d => `<button type="button" class="design-tab ${d.id === adminStore.activeId ? 'active' : ''}" data-id="${esc(d.id)}">${esc(d.title || 'Untitled')}</button>`).join('');
+      tabsEl.querySelectorAll('.design-tab').forEach(btn => btn.addEventListener('click', () => { adminStore.activeId = btn.dataset.id; saveAdminStore(); renderAdminDesignedTable(); }));
+    }
+
+    function renderAdminDesignedTable() {
+      const section = document.getElementById('adminDesignedSection');
+      if (!adminStore.enabled || !adminStore.designs.length) { section.style.display = 'none'; return; }
+      section.style.display = 'block'; renderDesignTabs();
+      const design = getActiveDesign();
+      document.getElementById('adminTableTitle').textContent = design.title || 'Custom Designed Table';
+
+      const isExtraOnly = design.joinMode === 'extra_only';
+      let sourceRows = isExtraOnly ? extraRows : (design.joinMode === 'sales_only' ? currentFiltered : buildCombinedRightJoinRows(currentFiltered));
+      sourceRows = sourceRows.filter(r => passesDimensionFilters(r, design.filters || []));
+
+      const dims = design.dimensions || [], vals = design.values || [], calcs = design.calculated || [];
+      const groups = new Map();
+      sourceRows.forEach(r => {
+        const key = dims.length ? dims.map(d => String(getRowColValue(r, d) ?? r[d] ?? '')).join(' | ') : '__ALL__';
+        if (!groups.has(key)) { const dimVals = {}; dims.forEach(d => { dimVals[d] = getRowColValue(r, d) ?? r[d] ?? ''; }); groups.set(key, { dimVals, rows: [] }); }
+        groups.get(key).rows.push(r);
       });
 
-      const sorted = getSortedRows(rows);
-      const preview = sorted.slice(0, TABLE_PREVIEW_LIMIT);
-      document.getElementById('tbody').innerHTML = preview.map(r => `
-        <tr>${cols.map(c => {
-          const raw = getRowColValue(r, c.key);
-          let text = raw;
-          if (c.currency) text = fmtINR(raw);
-          else if (NUMERIC_KEYS.has(c.key)) text = fmtNum(raw);
-          return `<td class="${c.align === 'right' ? 'num' : ''}">${esc(text)}</td>`;
-        }).join('')}</tr>
-      `).join('');
+      const headers = [
+        ...dims.map(d => ({ key: d, label: d.replace(/^rel:|^ew:/, '').toUpperCase(), isNum: false })),
+        ...vals.map((v, idx) => ({ key: `v_${idx}`, label: v.label || `${v.agg} ${v.field}`, isNum: true })),
+        ...calcs.map((c, idx) => ({ key: `c_${idx}`, label: c.name || `Calc ${idx + 1}`, isNum: true, calc: c }))
+      ];
+      document.getElementById('adminThead').innerHTML = `<tr>${headers.map(h => `<th class="${h.isNum ? 'num' : ''}">${esc(h.label)}</th>`).join('')}</tr>`;
 
-      document.getElementById('tableSub').textContent = rows.length > TABLE_PREVIEW_LIMIT
-        ? `Showing top ${fmtNum(TABLE_PREVIEW_LIMIT)} of ${fmtNum(rows.length)} matching rows (Export CSV includes all)`
-        : `All matching rows (${fmtNum(rows.length)})`;
-      document.getElementById('toggleColsBtn').textContent = showAllCols ? `Compact view (${BASE_COMPACT_COLS.length} cols)` : `Show all ${getAllCols().length} cols`;
+      const outRows = [];
+      groups.forEach(g => {
+        const rowObj = { ...g.dimVals }, scope = {};
+        let keep = true;
+        vals.forEach((v, idx) => {
+          const res = computeGroupValue(g.rows, v, isExtraOnly);
+          if (!passesValueFilter(res, v)) keep = false;
+          rowObj[`v_${idx}`] = res; scope[v.field] = res; scope[v.label] = res;
+        });
+        if (!keep) return;
+
+        const calcScopes = calcs.map(c => {
+          const calcFilters = Array.isArray(c.filters) ? c.filters : [];
+          const scopedRows = calcFilters.length ? g.rows.filter(r => passesDimensionFilters(r, calcFilters)) : g.rows;
+          return buildFormulaScope(scopedRows, scope, isExtraOnly);
+        });
+        const calcValues = new Array(calcs.length).fill(0);
+        const maxPasses = Math.max(1, calcs.length + 1);
+        for (let pass = 0; pass < maxPasses; pass++) {
+          calcs.forEach((c, idx) => {
+            const combinedScope = { ...scope, ...calcScopes[idx] };
+            calcs.forEach((other, oIdx) => {
+              if (oIdx === idx) return;
+              const otherName = (other.name || '').trim();
+              if (!otherName) return;
+              combinedScope[otherName] = calcValues[oIdx];
+              combinedScope[normKey(otherName)] = calcValues[oIdx];
+              if (other.fieldId) combinedScope[other.fieldId] = calcValues[oIdx];
+            });
+            calcValues[idx] = evalFormula(c.formula, combinedScope);
+          });
+        }
+        calcs.forEach((_, idx) => { rowObj[`c_${idx}`] = calcValues[idx]; });
+        outRows.push(rowObj);
+      });
+
+      const frag = document.createDocumentFragment();
+      outRows.forEach(r => { const tr = document.createElement('tr'); tr.innerHTML = headers.map(h => { const v = r[h.key]; if (!h.isNum) return `<td>${esc(v ?? '')}</td>`; return `<td class="num">${esc(h.calc ? formatCalcVal(v, h.calc) : fmtNum(v))}</td>`; }).join(''); frag.appendChild(tr); });
+      document.getElementById('adminTbody').replaceChildren(frag);
+    }
+
+    function getDimensionFieldPool(mode) {
+      const ewDims = extraHeaders.filter(h => !/month|year/i.test(h)).map(h => 'ew:' + h);
+      const salesDims = ['BranchName', 'Branch', 'Customer Group', 'Cus_Name', 'Brand', 'Item_Group', 'ProdDesc', 'CharDesc', 'Capacity', 'Specification', 'EOL', 'Type', 'Sales Employee Name', 'rel:Zone', 'rel:RetailManager', 'rel:StoreManager'];
+      if (mode === 'extra_only') return extraHeaders.filter(h => !/month|year/i.test(h));
+      if (mode === 'sales_only') return salesDims;
+      return [...salesDims, ...ewDims];
+    }
+
+    function formatFilterSummary(filters) {
+      if (!filters || !filters.length) return '';
+      return filters.map((f, idx) => `${f.name || `Filter ${idx + 1}`}: ${(f.clauses || []).map(c => `${c.mode.toUpperCase()} ${c.field.replace(/^rel:|^ew:/, '')} ${(c.values || []).join(', ')}`).join(' · ')}`).join(' | ');
+    }
+
+    function renderFilterCards() {
+      const el = document.getElementById('filterCardsList'), filters = draftDesign.filters || [];
+      if (!filters.length) { el.innerHTML = `<div class="meta-line">No dimension filters yet. Click "+ Create Filter".</div>`; return; }
+      el.innerHTML = filters.map((f, idx) => `<div class="calc-card-item"><div><strong>${esc(f.name || `Filter ${idx + 1}`)}</strong><div class="meta-line">${esc((f.clauses || []).map(c => `${c.mode.toUpperCase()} ${c.field.replace(/^rel:|^ew:/, '')} ${(c.values || []).join(', ')}`).join(' · '))}</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-secondary flt-edit" data-idx="${idx}">Edit</button><button type="button" class="btn-secondary flt-del" data-idx="${idx}">✕</button></div></div>`).join('');
+      el.querySelectorAll('.flt-edit').forEach(b => b.addEventListener('click', () => openFilterModal('design', Number(b.dataset.idx))));
+      el.querySelectorAll('.flt-del').forEach(b => b.addEventListener('click', () => { draftDesign.filters.splice(Number(b.dataset.idx), 1); renderFilterCards(); }));
+    }
+
+    function renderCalcFilterCards() {
+      const el = document.getElementById('nfFilterCardsList'), badge = document.getElementById('nfFilterBadge');
+      badge.textContent = `${draftCalcFilters.length} field filter(s)`;
+      if (!draftCalcFilters.length) { el.innerHTML = `<div class="meta-line">No field-level filters. Click "+ Add Filter" to include/exclude dimensions for this formula.</div>`; return; }
+      el.innerHTML = draftCalcFilters.map((f, idx) => `<div class="calc-card-item" style="margin-bottom:6px;padding:7px 10px;"><div><strong style="font-size:12.5px;">${esc(f.name || `Filter ${idx + 1}`)}</strong><div class="meta-line">${esc((f.clauses || []).map(c => `${c.mode.toUpperCase()} ${c.field.replace(/^rel:|^ew:/, '')} ${(c.values || []).join(', ')}`).join(' · '))}</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn-secondary cflt-edit" data-idx="${idx}" style="height:28px;padding:0 9px;font-size:12px;">Edit</button><button type="button" class="btn-secondary cflt-del" data-idx="${idx}" style="height:28px;padding:0 8px;font-size:12px;">✕</button></div></div>`).join('');
+      el.querySelectorAll('.cflt-edit').forEach(b => b.addEventListener('click', () => openFilterModal('calc', Number(b.dataset.idx))));
+      el.querySelectorAll('.cflt-del').forEach(b => b.addEventListener('click', () => { draftCalcFilters.splice(Number(b.dataset.idx), 1); renderCalcFilterCards(); }));
+    }
+
+    function syncFilterSuggestions(field) {
+      const dl = document.getElementById('cfSuggestList'); if (!document.getElementById('cfSuggestToggle').checked) { dl.innerHTML = ''; return; }
+      const set = new Set(), src = draftDesign.joinMode === 'extra_only' ? extraRows : allRows;
+      for (let i = 0; i < Math.min(src.length, 4000); i++) { const v = String(getRowColValue(src[i], field) ?? src[i][field] ?? '').trim(); if (v && v !== '-') set.add(v); if (set.size >= 200) break; }
+      dl.innerHTML = [...set].sort().map(v => `<option value="${esc(v)}"></option>`).join('');
+    }
+    function renderFilterClauses() {
+      const dimPool = getDimensionFieldPool(draftDesign.joinMode || 'right_join'), box = document.getElementById('cfClausesBox'), clauses = draftFilter.clauses || [];
+      box.innerHTML = clauses.map((cl, i) => `
+        <div class="cf-clause-row" data-i="${i}">
+          <select class="cfc-mode"><option value="include" ${cl.mode === 'include' ? 'selected' : ''}>Include</option><option value="exclude" ${cl.mode === 'exclude' ? 'selected' : ''}>Exclude</option></select>
+          <div class="cf-field-badge"><span class="abc">ABC</span><select class="cfc-field" style="border:0;height:32px;background:transparent;padding:0 4px;">${dimPool.map(d => `<option value="${esc(d)}" ${cl.field === d ? 'selected' : ''}>${esc(d.replace(/^rel:|^ew:/, ''))}</option>`).join('')}</select></div>
+          <select class="cfc-op"><option value="eq" ${cl.op === 'eq' ? 'selected' : ''}>Equal to (=)</option><option value="neq" ${cl.op === 'neq' ? 'selected' : ''}>Not equal (!=)</option><option value="contains" ${cl.op === 'contains' ? 'selected' : ''}>Contains</option><option value="starts" ${cl.op === 'starts' ? 'selected' : ''}>Starts with</option><option value="in" ${cl.op === 'in' ? 'selected' : ''}>In list</option></select>
+          <div class="cf-val-box">${(cl.values || []).map((v, vi) => `<span class="cf-val-chip">${esc(v)}<button type="button" class="cfc-rmv" data-vi="${vi}">×</button></span>`).join('')}<input type="text" class="cf-val-input" list="cfSuggestList" placeholder="Type value & Enter" /></div>
+          <div class="cf-logic-wrap">${i < clauses.length - 1 ? `<select class="cfc-logic" style="width:74px;height:34px;"><option value="AND" ${cl.logic === 'AND' ? 'selected' : ''}>AND</option><option value="OR" ${cl.logic === 'OR' ? 'selected' : ''}>OR</option></select>` : `<span class="meta-line" style="padding:0 4px;">AND</span>`}<button type="button" class="btn-secondary cfc-del" style="height:34px;padding:0 10px;">✕</button></div>
+        </div>
+      `).join('');
+      document.getElementById('cfClauseCount').textContent = `This filter has ${clauses.length} clause${clauses.length === 1 ? '' : 's'}`;
+      if (clauses.length) syncFilterSuggestions(clauses[0].field);
+      box.querySelectorAll('.cf-clause-row').forEach(row => {
+        const i = Number(row.dataset.i);
+        row.querySelector('.cfc-mode').addEventListener('change', e => { draftFilter.clauses[i].mode = e.target.value; });
+        row.querySelector('.cfc-field').addEventListener('change', e => { draftFilter.clauses[i].field = e.target.value; syncFilterSuggestions(e.target.value); });
+        row.querySelector('.cfc-op').addEventListener('change', e => { draftFilter.clauses[i].op = e.target.value; });
+        const ls = row.querySelector('.cfc-logic'); if (ls) ls.addEventListener('change', e => { draftFilter.clauses[i].logic = e.target.value; });
+        row.querySelectorAll('.cfc-rmv').forEach(btn => btn.addEventListener('click', () => { draftFilter.clauses[i].values.splice(Number(btn.dataset.vi), 1); renderFilterClauses(); }));
+        const inp = row.querySelector('.cf-val-input'), commit = () => { const v = inp.value.trim(); if (!v) return; draftFilter.clauses[i].values = draftFilter.clauses[i].values || []; if (!draftFilter.clauses[i].values.includes(v)) draftFilter.clauses[i].values.push(v); inp.value = ''; renderFilterClauses(); };
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commit(); } }); inp.addEventListener('change', commit);
+        row.querySelector('.cfc-del').addEventListener('click', () => { if (draftFilter.clauses.length <= 1) return alert('At least one clause is required.'); draftFilter.clauses.splice(i, 1); renderFilterClauses(); });
+      });
+    }
+    function openFilterModal(target = 'design', idx = -1) {
+      filterTarget = target; editingFilterIdx = idx;
+      const pool = getDimensionFieldPool(draftDesign.joinMode || 'right_join');
+      const list = target === 'calc' ? draftCalcFilters : (draftDesign.filters || []);
+      draftFilter = idx >= 0 ? cloneDesign(list[idx]) : { name: '', clauses: [{ mode: 'exclude', field: pool.includes('Item_Group') ? 'Item_Group' : pool[0], op: 'eq', values: [], logic: 'AND' }] };
+      document.getElementById('cfModalTitle').textContent = target === 'calc' ? 'Create Calculated Field Filter' : 'Create Filter';
+      document.getElementById('cfFooterHint').textContent = target === 'calc' ? 'Matches rows inside each group for this calculated column' : 'Matches rows before grouping & aggregations';
+      document.getElementById('cfName').value = draftFilter.name || '';
+      document.getElementById('cfSourceLabel').textContent = draftDesign.joinMode === 'extra_only' ? 'EW & CEHA Ach. Report' : 'Sales 2.0 - Sales (Right Join)';
+      renderFilterClauses(); document.getElementById('filterModal').classList.add('open');
+    }
+    function renderValueConfigList() {
+      const listEl = document.getElementById('valConfigList'), vals = draftDesign.values || [];
+      if (!vals.length) { listEl.innerHTML = `<div class="meta-line">Select numeric values above to configure aggregation &amp; filter.</div>`; return; }
+      listEl.innerHTML = vals.map((v, idx) => `<div class="val-config-row" data-idx="${idx}"><input type="text" class="vc-label" value="${esc(v.label || `SUM ${v.field}`)}" placeholder="Label" /><select class="vc-agg">${['SUM', 'AVG', 'COUNT', 'MIN', 'MAX'].map(a => `<option value="${a}" ${v.agg === a ? 'selected' : ''}>${a}</option>`).join('')}</select><select class="vc-fop"><option value="none" ${v.filterOp === 'none' ? 'selected' : ''}>No Filter</option><option value="gt" ${v.filterOp === 'gt' ? 'selected' : ''}>&gt;</option><option value="gte" ${v.filterOp === 'gte' ? 'selected' : ''}>&ge;</option><option value="lt" ${v.filterOp === 'lt' ? 'selected' : ''}>&lt;</option><option value="lte" ${v.filterOp === 'lte' ? 'selected' : ''}>&le;</option><option value="eq" ${v.filterOp === 'eq' ? 'selected' : ''}>=</option><option value="neq" ${v.filterOp === 'neq' ? 'selected' : ''}>&ne;</option><option value="between" ${v.filterOp === 'between' ? 'selected' : ''}>Between</option></select><input type="number" class="vc-fv1" value="${esc(v.filterVal1 ?? '')}" placeholder="Value" /><input type="number" class="vc-fv2" value="${esc(v.filterVal2 ?? '')}" placeholder="To" style="${v.filterOp === 'between' ? '' : 'display:none'}" /><button type="button" class="btn-secondary vc-rm">✕</button></div>`).join('');
+      listEl.querySelectorAll('.val-config-row').forEach(row => {
+        const idx = Number(row.dataset.idx);
+        row.querySelector('.vc-label').addEventListener('input', e => { draftDesign.values[idx].label = e.target.value; });
+        row.querySelector('.vc-agg').addEventListener('change', e => { draftDesign.values[idx].agg = e.target.value; });
+        const fop = row.querySelector('.vc-fop'), fv2 = row.querySelector('.vc-fv2');
+        fop.addEventListener('change', e => { draftDesign.values[idx].filterOp = e.target.value; fv2.style.display = e.target.value === 'between' ? '' : 'none'; });
+        row.querySelector('.vc-fv1').addEventListener('input', e => { draftDesign.values[idx].filterVal1 = e.target.value; });
+        row.querySelector('.vc-fv2').addEventListener('input', e => { draftDesign.values[idx].filterVal2 = e.target.value; });
+        row.querySelector('.vc-rm').addEventListener('click', () => { draftDesign.values.splice(idx, 1); openDesignerModal(draftDesign); });
+      });
+    }
+    function renderCalcCards() {
+      const listEl = document.getElementById('calcCardsList'), calcs = draftDesign.calculated || [];
+      if (!calcs.length) { listEl.innerHTML = `<div class="meta-line">No calculated fields yet. Click "+ New Field".</div>`; return; }
+      listEl.innerHTML = calcs.map((c, idx) => {
+        const fSummary = formatFilterSummary(c.filters || []);
+        return `<div class="calc-card-item"><div><strong>${esc(c.name || 'Untitled Field')}</strong><div class="meta-line">${esc(c.fieldId || '')} • ${esc(c.dataType || 'number')} • <code>${esc(c.formula || '')}</code></div>${fSummary ? `<div class="meta-line" style="color:#174ea6;margin-top:2px;">Filters: ${esc(fSummary)}</div>` : ''}</div><div style="display:flex;gap:6px;"><button type="button" class="btn-secondary calc-edit" data-idx="${idx}">Edit</button><button type="button" class="btn-secondary calc-del" data-idx="${idx}">✕</button></div></div>`;
+      }).join('');
+      listEl.querySelectorAll('.calc-edit').forEach(btn => btn.addEventListener('click', () => openFieldModal(Number(btn.dataset.idx))));
+      listEl.querySelectorAll('.calc-del').forEach(btn => btn.addEventListener('click', () => { draftDesign.calculated.splice(Number(btn.dataset.idx), 1); renderCalcCards(); }));
+    }
+    function openFieldModal(idx = -1) {
+      editingCalcIdx = idx;
+      const ex = idx >= 0 ? draftDesign.calculated[idx] : { fieldId: 'qt_' + Math.random().toString(36).slice(2, 12), name: '', dataType: 'number', displayFormat: 'default', formula: '', filters: [] };
+      draftCalcFilters = cloneDesign(Array.isArray(ex.filters) ? ex.filters : []);
+      document.getElementById('nfSourceId').textContent = ex.fieldId;
+      document.getElementById('nfDisplayName').value = ex.name || '';
+      document.getElementById('nfDataType').value = ex.dataType || 'number';
+      document.getElementById('nfDisplayFormat').value = ex.displayFormat || 'default';
+      document.getElementById('nfFormula').value = ex.formula || '';
+
+      const existingCalcChips = (draftDesign.calculated || [])
+        .filter((_, i) => i !== idx)
+        .map(c => (c.name || '').trim())
+        .filter(Boolean)
+        .map(name => `[${name}]`);
+
+      const chips = [...existingCalcChips, '[Total Value]', '[Taxable Value]', '[Quantity]', ...extraHeaders.filter(h => !/month|year/i.test(h)).map(h => `[${h}]`), '+', '-', '*', '/', '(', ')'];
+      const wrap = document.getElementById('nfFieldChips');
+      wrap.innerHTML = [...new Set(chips)].map(t => `<button type="button" class="mini-chip" data-tok="${esc(t)}">${esc(t)}</button>`).join('');
+      wrap.querySelectorAll('.mini-chip').forEach(b => b.addEventListener('click', () => { const ta = document.getElementById('nfFormula'), s = ta.selectionStart ?? ta.value.length, e = ta.selectionEnd ?? ta.value.length; ta.value = ta.value.slice(0, s) + b.dataset.tok + ta.value.slice(e); ta.focus(); }));
+      renderCalcFilterCards();
+      document.getElementById('fieldModal').classList.add('open');
+      document.getElementById('nfDisplayName').focus();
+    }
+    function openDesignerModal(designObj = null) {
+      draftDesign = cloneDesign(designObj || getActiveDesign());
+      draftDesign.filters = Array.isArray(draftDesign.filters) ? draftDesign.filters : [];
+      draftDesign.calculated = Array.isArray(draftDesign.calculated) ? draftDesign.calculated.map(c => ({ ...c, filters: Array.isArray(c.filters) ? c.filters : [] })) : [];
+      const sel = document.getElementById('designSelector'); sel.innerHTML = adminStore.designs.map(d => `<option value="${esc(d.id)}" ${d.id === draftDesign.id ? 'selected' : ''}>${esc(d.title || d.id)}</option>`).join('');
+      document.getElementById('designTableName').value = draftDesign.title || ''; document.getElementById('designJoinMode').value = draftDesign.joinMode || 'right_join';
+      const pool = getDimensionFieldPool(draftDesign.joinMode || 'right_join'), numPool = ['Quantity', 'Taxable Value', 'Total Value', ...extraHeaders.filter(h => !/month|year/i.test(h)).map(h => 'ew:' + h)];
+      document.getElementById('dimPickList').innerHTML = pool.map(f => `<label class="col-pick-item"><input type="checkbox" class="adm-dim" value="${esc(f)}" ${(draftDesign.dimensions || []).includes(f) ? 'checked' : ''}/><span>${esc(f.replace(/^rel:|^ew:/, ''))}</span></label>`).join('');
+      document.getElementById('valPickList').innerHTML = numPool.map(f => `<label class="col-pick-item"><input type="checkbox" class="adm-val" value="${esc(f)}" ${(draftDesign.values || []).some(v => v.field === f) ? 'checked' : ''}/><span>${esc(f.replace(/^ew:/, 'EW: '))}</span></label>`).join('');
+      document.querySelectorAll('.adm-val').forEach(cb => cb.addEventListener('change', () => { const f = cb.value; if (cb.checked) { if (!draftDesign.values.some(v => v.field === f)) draftDesign.values.push({ field: f, agg: 'SUM', label: `SUM ${f.replace(/^ew:/, 'EW: ')}`, filterOp: 'none', filterVal1: '', filterVal2: '' }); } else { draftDesign.values = draftDesign.values.filter(v => v.field !== f); } renderValueConfigList(); }));
+      renderValueConfigList(); renderFilterCards(); renderCalcCards(); document.getElementById('designerModal').classList.add('open');
     }
 
     function render() {
-      renderChips();
-      currentFiltered = getFilteredRows();
-      updateHeaderDateRange(currentFiltered.length ? currentFiltered : allRows);
-
-      let total = 0, taxable = 0, qty = 0;
-      const invSet = new Set();
-      for (let i = 0; i < currentFiltered.length; i++) {
-        const r = currentFiltered[i];
-        total += r['Total Value'];
-        taxable += r['Taxable Value'];
-        qty += r.Quantity;
-        if (r.InvNo) invSet.add(r.InvNo);
-      }
-
-      document.getElementById('kpiTotal').textContent = fmtINR(total);
-      document.getElementById('kpiTaxable').textContent = fmtINR(taxable);
-      document.getElementById('kpiQty').textContent = fmtNum(qty);
-      document.getElementById('kpiInv').textContent = fmtNum(invSet.size);
-
-      const trend = [...sumBy(currentFiltered, 'InvDate')].sort((a, b) => a[0].localeCompare(b[0]));
-      upsertTrendChart(trend.map(x => x[0]), trend.map(x => x[1]));
-
-      const byStore = sumBy(currentFiltered, 'BranchName').slice(0, 10);
-      upsertBarChart('branchChart', byStore.map(x => x[0]), byStore.map(x => x[1]), ['#2d58a7', '#3b6ec9', '#7ac143', '#5fa82e', '#1e3f7d', '#0284c7']);
-
-      const byBrand = sumBy(currentFiltered, 'Brand').slice(0, 8);
-      upsertBarChart('brandChart', byBrand.map(x => x[0]), byBrand.map(x => x[1]), ['#7ac143', '#2d58a7', '#0284c7', '#f59e0b', '#1e3f7d', '#569926', '#0ea5e9', '#d97706']);
-
-      renderTable(currentFiltered);
+      renderChips(); currentFiltered = getFilteredRows(); updateHeaderDateRange(currentFiltered.length ? currentFiltered : allRows);
+      let total = 0, taxable = 0, qty = 0; const invSet = new Set();
+      currentFiltered.forEach(r => { total += r['Total Value']; taxable += r['Taxable Value']; qty += r.Quantity; if (r.InvNo) invSet.add(r.InvNo); });
+      document.getElementById('kpiTotal').textContent = fmtINR(total); document.getElementById('kpiTaxable').textContent = fmtINR(taxable); document.getElementById('kpiQty').textContent = fmtNum(qty); document.getElementById('kpiInv').textContent = fmtNum(invSet.size);
+      const trend = [...sumBy(currentFiltered, 'InvDate')].sort((a, b) => a[0].localeCompare(b[0])); upsertTrendChart(trend.map(x => x[0]), trend.map(x => x[1]));
+      const byStore = sumBy(currentFiltered, 'BranchName').slice(0, 10); upsertBarChart('branchChart', byStore.map(x => x[0]), byStore.map(x => x[1]), ['#2d58a7', '#3b6ec9', '#7ac143', '#5fa82e', '#1e3f7d', '#0284c7']);
+      const byBrand = sumBy(currentFiltered, 'Brand').slice(0, 8); upsertBarChart('brandChart', byBrand.map(x => x[0]), byBrand.map(x => x[1]), ['#7ac143', '#2d58a7', '#0284c7', '#f59e0b', '#1e3f7d', '#569926', '#0ea5e9', '#d97706']);
+      renderTable(currentFiltered); renderAdminDesignedTable();
     }
 
-    function exportCsv() {
-      const rows = getSortedRows(currentFiltered).map(r => ({
-        ...r,
-        'ZONE': r._zone || '',
-        'RETAIL MANAGER': r._retailMgr || '',
-        'STORE MANAGER': r._storeMgr || ''
-      }));
-      const headers = [...ALL_HEADERS, 'ZONE', 'RETAIL MANAGER', 'STORE MANAGER'];
-      const lines = [
-        headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','),
-        ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
-      ];
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `sales-left-join-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function hydrateFromCache() {
-      try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (!raw) return false;
-        const cached = JSON.parse(raw);
-        if (!Array.isArray(cached.rows) || !cached.rows.length) return false;
-        allRows = cached.rows.map(normalizeRow);
-        franchiseMap = new Map(Object.entries(cached.franchises || {}));
-        attachRelationsToRows();
-        syncCascadingFilters();
-        render();
-        document.getElementById('status').textContent = `Cached (${allRows.length} rows) • Syncing live...`;
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    function saveCache(salesRows) {
-      try {
-        const slimRows = salesRows.map(r => {
-          const copy = { ...r };
-          delete copy._branchNorm; delete copy._search; delete copy._searchFull; delete copy._rel; delete copy._zone; delete copy._retailMgr; delete copy._storeMgr; delete copy._norm;
-          return copy;
-        });
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
-          ts: Date.now(),
-          rows: slimRows,
-          franchises: Object.fromEntries(franchiseMap)
-        }));
-      } catch {}
-    }
-
+    function exportCsv() { const rows = getSortedRows(currentFiltered).map(r => ({ ...r, 'ZONE': r._zone || '', 'RETAIL MANAGER': r._retailMgr || '', 'STORE MANAGER': r._storeMgr || '' })); const headers = [...ALL_HEADERS, 'ZONE', 'RETAIL MANAGER', 'STORE MANAGER']; const lines = [headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','), ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))]; const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `sales-left-join-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(url); }
+    function exportAdminCsv() { const thead = [...document.querySelectorAll('#adminThead th')].map(th => `"${th.textContent.replace(/"/g, '""')}"`).join(','); const rows = [...document.querySelectorAll('#adminTbody tr')].map(tr => [...tr.children].map(td => `"${td.textContent.replace(/"/g, '""')}"`).join(',')); const blob = new Blob([[thead, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `admin-designed-table-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(url); }
+    function hydrateFromCache() { try { const raw = localStorage.getItem(CACHE_KEY); if (!raw) return false; const c = JSON.parse(raw); if (!Array.isArray(c.rows) || !c.rows.length) return false; allRows = c.rows.map(normalizeRow); franchiseMap = new Map(Object.entries(c.franchises || {})); if (Array.isArray(c.extraRows)) setExtraData({ headers: c.extraHeaders || [], rows: c.extraRows }); attachRelationsToRows(); syncCascadingFilters(); render(); document.getElementById('status').textContent = `Cached (${allRows.length} rows) • Syncing live...`; return true; } catch { return false; } }
+    function saveCache(salesRows) { try { const slim = salesRows.map(r => { const copy = { ...r }; delete copy._branchNorm; delete copy._search; delete copy._searchFull; delete copy._rel; delete copy._ew; delete copy._zone; delete copy._retailMgr; delete copy._storeMgr; delete copy._norm; return copy; }); localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), rows: slim, franchises: Object.fromEntries(franchiseMap), extraHeaders, extraRows: extraRows.slice(0, 2000) })); } catch {} }
     async function loadData() {
-      const [salesRes, franchiseRes] = await Promise.allSettled([
-        fetch(API_URL, { cache: 'no-store' }),
-        fetch(FRANCHISE_API_URL, { cache: 'no-store' })
-      ]);
-
+      const [salesRes, franchiseRes, extraRes] = await Promise.allSettled([fetch(API_URL, { cache: 'no-store' }), fetch(FRANCHISE_API_URL, { cache: 'no-store' }), fetch(EXTRA_API_URL, { cache: 'no-store' })]);
       if (salesRes.status !== 'fulfilled' || !salesRes.value.ok) throw new Error('Failed to load Sales API');
-      const salesData = await salesRes.value.json();
-      if (salesData && salesData.ok === false) throw new Error(salesData.error || 'Sales API returned ok:false');
+      const salesData = await salesRes.value.json(); if (salesData && salesData.ok === false) throw new Error(salesData.error || 'Sales API returned ok:false');
       allRows = extractRows(salesData).map(normalizeRow);
-
       let franchiseMsg = 'Franchise API synced';
-      if (franchiseRes.status === 'fulfilled' && franchiseRes.value.ok) {
-        try {
-          const text = await franchiseRes.value.text();
-          buildFranchiseIndex(extractRows(JSON.parse(text)));
-          franchiseMsg = `${franchiseMap.size} stores linked`;
-        } catch {
-          franchiseMsg = 'Franchise auth/CORS block';
-        }
-      } else {
-        attachRelationsToRows();
-        franchiseMsg = 'Franchise API unavailable';
-      }
-
-      saveCache(allRows);
-      syncCascadingFilters();
-      render();
-
+      if (franchiseRes.status === 'fulfilled' && franchiseRes.value.ok) { try { buildFranchiseIndex(extractRows(JSON.parse(await franchiseRes.value.text()))); franchiseMsg = `${franchiseMap.size} stores linked`; } catch { franchiseMsg = 'Franchise auth/CORS block'; } } else { attachRelationsToRows(); franchiseMsg = 'Franchise API unavailable'; }
+      if (extraRes.status === 'fulfilled' && extraRes.value.ok) { try { setExtraData(await extraRes.value.json()); } catch {} }
+      saveCache(allRows); syncCascadingFilters(); render();
       const ts = salesData.updatedAt ? new Date(salesData.updatedAt).toLocaleTimeString() : new Date().toLocaleTimeString();
-      document.getElementById('status').textContent = `Live synced at ${ts} • ${allRows.length} rows • ${franchiseMsg}`;
+      document.getElementById('status').textContent = `Live synced at ${ts} • ${allRows.length} rows • ${franchiseMsg} • EW & CEHA: ${extraRows.length} rows`;
     }
 
     initMultiSelects();
-
-    ['fromDate', 'toDate'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => scheduleUpdate(true));
-    });
-
+    ['fromDate', 'toDate'].forEach(id => document.getElementById(id).addEventListener('change', () => scheduleUpdate(true)));
     document.getElementById('applyBtn').addEventListener('click', () => scheduleUpdate(true));
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      ['fromDate', 'toDate', 'searchBox'].forEach(id => { document.getElementById(id).value = ''; });
-      Object.keys(multiFilters).forEach(key => {
-        multiFilters[key].selected.clear();
-        multiFilters[key].selectedNorm.clear();
-        updateMultiButton(key);
-      });
-      scheduleUpdate(true);
-    });
-    document.getElementById('searchBox').addEventListener('input', () => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => scheduleUpdate(true), 150);
-    });
+    document.getElementById('resetBtn').addEventListener('click', () => { ['fromDate', 'toDate', 'searchBox'].forEach(id => { document.getElementById(id).value = ''; }); Object.keys(multiFilters).forEach(k => { multiFilters[k].selected.clear(); multiFilters[k].selectedNorm.clear(); updateMultiButton(k); }); scheduleUpdate(true); });
+    document.getElementById('searchBox').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => scheduleUpdate(true), 150); });
     document.getElementById('toggleColsBtn').addEventListener('click', () => { showAllCols = !showAllCols; renderTable(currentFiltered); });
     document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+    document.getElementById('exportAdminCsvBtn').addEventListener('click', exportAdminCsv);
     document.getElementById('refreshBtn').addEventListener('click', () => loadData().catch(err => alert(err.message)));
 
-    setInterval(() => { if (document.getElementById('autoSync').checked) loadData().catch(() => {}); }, 120000);
+    const openAdminFlow = () => { if (isAdminUnlocked) { openDesignerModal(); return; } document.getElementById('adminPassInput').value = ''; document.getElementById('authError').textContent = ''; document.getElementById('authModal').classList.add('open'); document.getElementById('adminPassInput').focus(); };
+    document.getElementById('openAdminBtn').addEventListener('click', openAdminFlow);
+    document.getElementById('closeAuthBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('open'));
+    document.getElementById('unlockAdminBtn').addEventListener('click', () => { if (document.getElementById('adminPassInput').value === ADMIN_PASS) { isAdminUnlocked = true; document.getElementById('authModal').classList.remove('open'); openDesignerModal(); } else { document.getElementById('authError').textContent = 'Invalid password.'; } });
+    document.getElementById('adminPassInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('unlockAdminBtn').click(); });
+    document.getElementById('closeDesignerBtn').addEventListener('click', () => document.getElementById('designerModal').classList.remove('open'));
+    document.getElementById('lockAdminBtn').addEventListener('click', () => { isAdminUnlocked = false; document.getElementById('designerModal').classList.remove('open'); });
+    document.getElementById('designSelector').addEventListener('change', e => { const f = adminStore.designs.find(d => d.id === e.target.value); if (f) openDesignerModal(f); });
+    document.getElementById('newDesignBtn').addEventListener('click', () => openDesignerModal(makeDefaultDesign('d_' + Date.now(), `Custom Table ${adminStore.designs.length + 1}`)));
+    document.getElementById('deleteDesignBtn').addEventListener('click', () => { if (adminStore.designs.length <= 1) return alert('At least one design must remain.'); adminStore.designs = adminStore.designs.filter(d => d.id !== draftDesign.id); adminStore.activeId = adminStore.designs[0].id; saveAdminStore(); openDesignerModal(getActiveDesign()); renderAdminDesignedTable(); });
+    document.getElementById('designJoinMode').addEventListener('change', e => { draftDesign.joinMode = e.target.value; draftDesign.title = document.getElementById('designTableName').value.trim() || draftDesign.title; openDesignerModal(draftDesign); });
 
-    const hadCache = hydrateFromCache();
-    loadData().catch(err => {
-      if (!hadCache) document.getElementById('status').textContent = 'Error: ' + err.message;
+    document.getElementById('openFilterModalBtn').addEventListener('click', () => openFilterModal('design', -1));
+    document.getElementById('closeFilterModalBtn').addEventListener('click', () => document.getElementById('filterModal').classList.remove('open'));
+    document.getElementById('cancelFilterModalBtn').addEventListener('click', () => document.getElementById('filterModal').classList.remove('open'));
+    document.getElementById('addClauseBtn').addEventListener('click', () => { const pool = getDimensionFieldPool(draftDesign.joinMode || 'right_join'); draftFilter.clauses.push({ mode: 'include', field: pool.includes('Brand') ? 'Brand' : pool[0], op: 'eq', values: [], logic: 'AND' }); renderFilterClauses(); });
+    document.getElementById('cfSuggestToggle').addEventListener('change', () => { const first = draftFilter?.clauses?.[0]?.field; if (first) syncFilterSuggestions(first); });
+    document.getElementById('saveFilterModalBtn').addEventListener('click', () => {
+      draftFilter.name = document.getElementById('cfName').value.trim() || `Filter ${((filterTarget === 'calc' ? draftCalcFilters : draftDesign.filters) || []).length + 1}`;
+      if (filterTarget === 'calc') { if (editingFilterIdx >= 0) draftCalcFilters[editingFilterIdx] = draftFilter; else draftCalcFilters.push(draftFilter); renderCalcFilterCards(); }
+      else { if (editingFilterIdx >= 0) draftDesign.filters[editingFilterIdx] = draftFilter; else draftDesign.filters.push(draftFilter); renderFilterCards(); }
+      document.getElementById('filterModal').classList.remove('open');
     });
+
+    document.getElementById('nfAddFilterBtn').addEventListener('click', () => openFilterModal('calc', -1));
+    document.getElementById('nfClearFiltersBtn').addEventListener('click', () => { draftCalcFilters = []; renderCalcFilterCards(); });
+
+    document.getElementById('addCalcBtn').addEventListener('click', () => openFieldModal(-1));
+    document.getElementById('closeFieldModalBtn').addEventListener('click', () => document.getElementById('fieldModal').classList.remove('open'));
+    document.getElementById('cancelFieldModalBtn').addEventListener('click', () => document.getElementById('fieldModal').classList.remove('open'));
+    document.getElementById('applyFieldModalBtn').addEventListener('click', () => {
+      const item = {
+        fieldId: document.getElementById('nfSourceId').textContent,
+        name: document.getElementById('nfDisplayName').value.trim() || 'Calculated Field',
+        dataType: document.getElementById('nfDataType').value,
+        displayFormat: document.getElementById('nfDisplayFormat').value,
+        formula: document.getElementById('nfFormula').value.trim(),
+        filters: cloneDesign(draftCalcFilters)
+      };
+      if (editingCalcIdx >= 0) draftDesign.calculated[editingCalcIdx] = item; else draftDesign.calculated.push(item);
+      document.getElementById('fieldModal').classList.remove('open');
+      renderCalcCards();
+    });
+    document.getElementById('hideAllDesignsBtn').addEventListener('click', () => { adminStore.enabled = false; saveAdminStore(); document.getElementById('designerModal').classList.remove('open'); renderAdminDesignedTable(); });
+    document.getElementById('saveDesignBtn').addEventListener('click', () => { const dims = [...document.querySelectorAll('.adm-dim:checked')].map(cb => cb.value); const saved = { id: draftDesign.id || ('d_' + Date.now()), title: document.getElementById('designTableName').value.trim() || 'Custom Designed Table', joinMode: document.getElementById('designJoinMode').value, dimensions: dims, values: cloneDesign(draftDesign.values || []), filters: cloneDesign(draftDesign.filters || []), calculated: cloneDesign(draftDesign.calculated || []) }; const idx = adminStore.designs.findIndex(d => d.id === saved.id); if (idx >= 0) adminStore.designs[idx] = saved; else adminStore.designs.push(saved); adminStore.activeId = saved.id; adminStore.enabled = true; saveAdminStore(); document.getElementById('designerModal').classList.remove('open'); renderAdminDesignedTable(); });
+
+    setInterval(() => { if (document.getElementById('autoSync').checked) loadData().catch(() => {}); }, 120000);
+    const hadCache = hydrateFromCache();
+    loadData().catch(err => { if (!hadCache) document.getElementById('status').textContent = 'Error: ' + err.message; });
   </script>
 </body>
 </html>
