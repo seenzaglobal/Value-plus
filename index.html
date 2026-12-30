@@ -943,18 +943,13 @@
     }
 
     function exportCsv() {
-      const rows = getSortedRows(currentFiltered).map(r => {
-        const linked = r._rel || {};
-        return {
-          ...r,
-          'FRANCHISES/STORE NAME': linked['FRANCHISES/STORE NAME'] || '',
-          'ZONE': r._zone || '',
-          'RETAIL MANAGER': r._retailMgr || '',
-          'STORE MANAGER': r._storeMgr || '',
-          'JOIN_STATUS': r._rel ? 'Matched' : 'Unlinked'
-        };
-      });
-      const headers = [...ALL_HEADERS, 'FRANCHISES/STORE NAME', 'ZONE', 'RETAIL MANAGER', 'STORE MANAGER', 'JOIN_STATUS'];
+      const rows = getSortedRows(currentFiltered).map(r => ({
+        ...r,
+        'ZONE': r._zone || '',
+        'RETAIL MANAGER': r._retailMgr || '',
+        'STORE MANAGER': r._storeMgr || ''
+      }));
+      const headers = [...ALL_HEADERS, 'ZONE', 'RETAIL MANAGER', 'STORE MANAGER'];
       const lines = [
         headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','),
         ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
