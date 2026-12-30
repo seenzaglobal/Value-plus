@@ -7,28 +7,38 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: linear-gradient(135deg, #eef2ff 0%, #f8fafc 45%, #ecfeff 100%);
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
       --border-soft: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --radius: 14px;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent-blue: #0284c7;
+      --accent-teal: #0d9488;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); padding: 20px; }
     .container { max-width: 1440px; margin: 0 auto; }
 
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 14px;
+      gap: 12px; margin-bottom: 16px;
+      background: linear-gradient(120deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.22);
     }
-    .topbar h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .topbar h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .topbar .meta-line { color: rgba(255, 255, 255, 0.85); margin-top: 3px; }
     .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .card {
@@ -39,7 +49,14 @@
     }
 
     /* Filter panel */
-    .filter-card { padding: 20px 22px; margin-bottom: 16px; }
+    .filter-card {
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      overflow: visible;
+      position: relative;
+      z-index: 20;
+      border-top: 4px solid #4f46e5;
+    }
     .filter-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(155px, 1fr));
@@ -57,7 +74,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--muted);
+      color: #475569;
       margin-bottom: 7px;
       white-space: nowrap;
       overflow: hidden;
@@ -72,14 +89,14 @@
       background: #fff;
       color: var(--text);
       font-size: 13px;
+      font-weight: 400;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .field input[type="date"]:hover { border-color: #94a3b8; }
-    .field input[type="date"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .field input[type="date"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
 
     /* Multi-select dropdown */
     .ms { position: relative; }
+    .ms.open { z-index: 999; }
     .ms-btn {
       width: 100%;
       height: 40px;
@@ -89,23 +106,21 @@
       background: #fff;
       color: var(--text);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 400;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       text-align: left;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .ms-btn:hover, .ms.open .ms-btn { border-color: var(--primary); }
-    .ms.open .ms-btn { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-    .ms-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-    .ms-caret { color: var(--muted); font-size: 11px; flex-shrink: 0; }
+    .ms-btn:hover, .ms.open .ms-btn { border-color: var(--primary); background: #fafaff; }
+    .ms-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; font-weight: 400; }
+    .ms-caret { color: var(--primary); font-size: 11px; flex-shrink: 0; }
     .ms-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 2px 7px;
       border-radius: 999px;
       flex-shrink: 0;
@@ -115,90 +130,94 @@
       position: absolute;
       top: calc(100% + 6px);
       left: 0;
-      right: 0;
-      min-width: 245px;
-      background: #fff;
-      border: 1px solid var(--border-soft);
+      width: 320px;
+      max-width: 90vw;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
       border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-      z-index: 30;
-      padding: 8px;
+      box-shadow: 0 18px 40px rgba(49, 46, 129, 0.18);
+      z-index: 9999;
+      padding: 10px;
     }
     .ms.open .ms-menu { display: block; }
     .ms-search {
       width: 100%;
-      height: 34px;
-      padding: 0 10px;
-      border: 1px solid var(--border-soft);
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 12.5px;
-      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 8px;
       outline: none;
+      color: #0f172a;
+      background: #f8fafc;
     }
-    .ms-search:focus { border-color: var(--primary); }
-    .ms-actions {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .ms-actions button {
-      height: 28px;
-      padding: 0 8px;
-      font-size: 11.5px;
-      border-radius: 7px;
-      flex: 1;
-    }
+    .ms-search:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
+    .ms-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+    .ms-actions button { height: 30px; padding: 0 10px; font-size: 12px; font-weight: 500; border-radius: 7px; flex: 1; }
+
     .ms-list {
-      max-height: 215px;
+      max-height: 250px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
     .ms-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 7px;
-      font-size: 12.5px;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 7px 10px !important;
+      border-radius: 8px;
+      font-size: 13px !important;
+      font-weight: 400 !important;
+      line-height: 1.35 !important;
       cursor: pointer;
-      color: var(--text);
+      color: #0f172a !important;
+      background: #fff;
+      margin: 0 !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
     }
-    .ms-item:hover { background: #f8fafc; }
-    .ms-item input { margin: 0; accent-color: var(--primary); cursor: pointer; }
+    .ms-item:hover { background: #eef2ff !important; }
+    .ms-item.is-checked { background: #f0f9ff !important; }
+    .ms-item input[type="checkbox"] {
+      margin: 0 !important;
+      width: 15px !important;
+      height: 15px !important;
+      min-width: 15px;
+      flex: 0 0 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .ms-item .ms-opt-text {
+      display: block !important;
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #1e293b !important;
+      font-weight: 400 !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
 
-    .active-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
+    .active-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .active-chips:empty { display: none; }
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      color: #3730a3; border: 1px solid #c7d2fe;
+      font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
     }
-    .chip button {
-      all: unset;
-      cursor: pointer;
-      font-weight: 700;
-      line-height: 1;
-      padding: 0 2px;
-    }
+    .chip button { all: unset; cursor: pointer; font-weight: 700; line-height: 1; padding: 0 2px; }
 
     .filter-footer {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9;
+      gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0;
     }
     .filter-btns { display: flex; gap: 10px; align-items: center; }
     .meta-line { font-size: 12px; color: var(--muted); }
@@ -207,45 +226,53 @@
       height: 38px; padding: 0 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
       cursor: pointer; border: 1px solid transparent; transition: 0.15s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border-soft); }
-    .btn-secondary:hover { background: #f8fafc; border-color: var(--border); }
-    .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: #dbeafe; }
-    .btn-soft:hover { background: #dbeafe; }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #2563eb); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-soft { background: linear-gradient(135deg, #ecfeff, #eef2ff); color: #0f766e; border-color: #99f6e4; }
+    .btn-soft:hover { filter: brightness(0.98); }
 
-    .sync-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+    .sync-toggle {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+      color: #fff; background: rgba(255, 255, 255, 0.16); padding: 7px 12px; border-radius: 10px; cursor: pointer;
+    }
 
     /* KPIs */
     .kpis {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, minmax(200px, 1fr));
+      gap: 14px; margin-bottom: 16px;
     }
     @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .kpis { grid-template-columns: 1fr; } }
-    .kpi { padding: 18px 20px; text-align: center; }
-    .kpi-title { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .kpi { padding: 18px 20px; text-align: center; position: relative; overflow: hidden; }
+    .kpi::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .kpi:nth-child(1)::before { background: linear-gradient(90deg, #4f46e5, #3b82f6); }
+    .kpi:nth-child(2)::before { background: linear-gradient(90deg, #0d9488, #06b6d4); }
+    .kpi:nth-child(3)::before { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .kpi:nth-child(4)::before { background: linear-gradient(90deg, #e11d48, #ec4899); }
+    .kpi-title { font-size: 13px; color: var(--muted); font-weight: 600; }
     .kpi-value { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 4px; color: var(--text); }
+    .kpi:nth-child(1) .kpi-value { color: #3730a3; }
+    .kpi:nth-child(2) .kpi-value { color: #0f766e; }
+    .kpi:nth-child(3) .kpi-value { color: #b45309; }
+    .kpi:nth-child(4) .kpi-value { color: #be123c; }
     .kpi-sub { font-size: 12px; color: #94a3b8; }
 
     /* Charts */
     .charts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(280px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(3, minmax(280px, 1fr));
+      gap: 14px; margin-bottom: 16px;
     }
     @media (max-width: 1080px) { .charts { grid-template-columns: 1fr; } }
     .chart-card { padding: 16px 18px; }
     .chart-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    .chart-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .chart-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: #1e293b; }
     .chart-head span { font-size: 12px; color: var(--muted); }
     .chart-box { position: relative; height: 240px; }
 
     /* Table */
-    .table-card { padding: 18px 20px; }
+    .table-card { padding: 18px 20px; position: relative; z-index: 1; border-top: 4px solid #0d9488; }
     .table-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; margin-bottom: 14px;
@@ -255,26 +282,25 @@
     .table-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .search-input {
       height: 38px; width: 260px; max-width: 100%; padding: 0 12px;
-      border: 1px solid var(--border-soft); border-radius: 10px; font-size: 13px; outline: none;
+      border: 1px solid var(--border); border-radius: 10px; font-size: 13px; outline: none; background: #f8fafc;
     }
-    .search-input:focus { border-color: var(--primary); }
+    .search-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
 
-    .table-wrap { overflow: auto; max-height: 520px; border: 1px solid var(--border-soft); border-radius: 10px; }
+    .table-wrap { overflow: auto; max-height: 520px; border: 1px solid var(--border-soft); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     thead th {
       position: sticky; top: 0; z-index: 2;
-      background: #f8fafc; color: var(--muted);
+      background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+      color: #312e81;
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      padding: 12px 14px; border-bottom: 1px solid var(--border-soft);
+      padding: 12px 14px; border-bottom: 1px solid #c7d2fe;
       text-align: left; white-space: nowrap; cursor: pointer; user-select: none;
     }
     thead th.num, tbody td.num { text-align: right; }
-    tbody td {
-      padding: 12px 14px; border-bottom: 1px solid #f1f5f9;
-      white-space: nowrap; color: #1e293b;
-    }
-    tbody tr:hover { background: #f8fafc; }
-    .sort-ind { opacity: 0.55; margin-left: 4px; font-size: 10px; }
+    tbody td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; color: #1e293b; font-weight: 400; }
+    tbody tr:nth-child(even) { background: #fafbff; }
+    tbody tr:hover { background: #eef2ff; }
+    .sort-ind { opacity: 0.65; margin-left: 4px; font-size: 10px; }
   </style>
 </head>
 <body>
@@ -350,24 +376,15 @@
     <!-- Charts -->
     <section class="charts">
       <div class="card chart-card">
-        <div class="chart-head">
-          <h3>Sales trend</h3>
-          <span>By invoice date / label</span>
-        </div>
+        <div class="chart-head"><h3>Sales trend</h3><span>By invoice date / label</span></div>
         <div class="chart-box"><canvas id="trendChart"></canvas></div>
       </div>
       <div class="card chart-card">
-        <div class="chart-head">
-          <h3>Top stores</h3>
-          <span>By sales value</span>
-        </div>
+        <div class="chart-head"><h3>Top stores</h3><span>By sales value</span></div>
         <div class="chart-box"><canvas id="branchChart"></canvas></div>
       </div>
       <div class="card chart-card">
-        <div class="chart-head">
-          <h3>Sales by brand</h3>
-          <span>Top 8 brands</span>
-        </div>
+        <div class="chart-head"><h3>Sales by brand</h3><span>Top 8 brands</span></div>
         <div class="chart-box"><canvas id="brandChart"></canvas></div>
       </div>
     </section>
@@ -450,7 +467,8 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
 
-    const normKey = v => String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const normKey = v => String(v ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const cleanOpt = v => String(v ?? '').replace(/\s+/g, ' ').trim();
 
     const toNum = v => {
       if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
@@ -458,39 +476,55 @@
       return Number.isFinite(n) ? n : 0;
     };
 
+    function tableToObjects(arr2d) {
+      if (!Array.isArray(arr2d) || arr2d.length < 2 || !Array.isArray(arr2d[0])) return [];
+      const headers = arr2d[0].map(h => cleanOpt(h));
+      return arr2d.slice(1).map(row => {
+        const obj = {};
+        headers.forEach((h, i) => { if (h) obj[h] = row[i] ?? ''; });
+        return obj;
+      });
+    }
+
     function extractRows(payload) {
-      if (Array.isArray(payload)) return payload;
+      if (Array.isArray(payload)) {
+        if (payload.length && Array.isArray(payload[0])) return tableToObjects(payload);
+        return payload;
+      }
       if (!payload || typeof payload !== 'object') return [];
+      if (Array.isArray(payload.headers) && Array.isArray(payload.rows) && payload.rows.length && Array.isArray(payload.rows[0])) {
+        return payload.rows.map(row => {
+          const obj = {};
+          payload.headers.forEach((h, i) => { obj[cleanOpt(h)] = row[i] ?? ''; });
+          return obj;
+        });
+      }
       for (const k of ['rows', 'data', 'items', 'records', 'values', 'franchises', 'stores']) {
-        if (Array.isArray(payload[k])) return payload[k];
+        if (Array.isArray(payload[k])) return extractRows(payload[k]);
       }
       return [];
     }
 
-    function findValueByPatterns(raw, patterns) {
+    function getLooseField(raw, candidates) {
       if (!raw || typeof raw !== 'object') return '';
-      const keys = Object.keys(raw);
-      for (const p of patterns) {
-        const exact = keys.find(k => normKey(k) === normKey(p));
-        if (exact && raw[exact] !== undefined && String(raw[exact]).trim() !== '') return String(raw[exact]).trim();
+      const entries = Object.entries(raw);
+      for (const cand of candidates) {
+        const target = normKey(cand);
+        const exact = entries.find(([k, v]) => normKey(k) === target && v !== undefined && cleanOpt(v) !== '');
+        if (exact) return cleanOpt(exact[1]);
       }
-      for (const p of patterns) {
-        const re = new RegExp(p, 'i');
-        const hit = keys.find(k => re.test(k) && raw[k] !== undefined && String(raw[k]).trim() !== '');
-        if (hit) return String(raw[hit]).trim();
+      for (const cand of candidates) {
+        const target = normKey(cand);
+        const partial = entries.find(([k, v]) => normKey(k).includes(target) && v !== undefined && cleanOpt(v) !== '');
+        if (partial) return cleanOpt(partial[1]);
       }
       return '';
     }
 
     function pickStoreKey(raw) {
-      return findValueByPatterns(raw, [
-        'FRANCHISES/STORE NAME',
-        'FRANCHISE/STORE NAME',
-        'Franchises/Store Name',
-        'FRANCHISES',
-        'STORE NAME',
-        'BranchName',
-        'Branch'
+      return getLooseField(raw, [
+        'FRANCHISES/STORE NAME', 'FRANCHISE/STORE NAME', 'Franchises/Store Name',
+        'FRANCHISES', 'STORE NAME', 'BranchName', 'Branch'
       ]);
     }
 
@@ -500,49 +534,50 @@
         ALL_HEADERS.forEach((h, i) => obj[h] = raw[i] ?? '');
         raw = obj;
       }
+      const get = (h, extra = []) => {
+        if (raw[h] !== undefined && cleanOpt(raw[h]) !== '') return cleanOpt(raw[h]);
+        return getLooseField(raw, [h, ...extra]);
+      };
       return {
         '#': raw['#'] ?? (idx + 1),
-        'InvNo': raw['InvNo'] ?? '',
-        'InvDate': String(raw['InvDate'] ?? '').slice(0, 10),
-        'Branch': raw['Branch'] ?? '',
-        'BranchName': String(raw['BranchName'] ?? '').trim(),
-        'Customer Group': raw['Customer Group'] ?? '',
-        'Cus_Code': raw['Cus_Code'] ?? '',
-        'Cus_Name': raw['Cus_Name'] ?? '',
-        'Brand': raw['Brand'] ?? '',
-        'Item_Group': raw['Item_Group'] ?? '',
-        'Item No.': raw['Item No.'] ?? '',
-        'Item/Service Description': raw['Item/Service Description'] ?? '',
-        'ProdDesc': raw['ProdDesc'] ?? '',
-        'CharDesc': raw['CharDesc'] ?? '',
-        'Capacity': raw['Capacity'] ?? '',
-        'Specification': raw['Specification'] ?? '',
-        'EOL': raw['EOL'] ?? '',
-        'Quantity': toNum(raw['Quantity']),
-        'Taxable Value': toNum(raw['Taxable Value']),
-        'Total Value': toNum(raw['Total Value']),
-        'Type': raw['Type'] ?? '',
-        'Sales Employee Name': raw['Sales Employee Name'] ?? ''
+        'InvNo': get('InvNo', ['Invoice', 'Inv No']),
+        'InvDate': String(get('InvDate', ['Date', 'Inv Date'])).slice(0, 10),
+        'Branch': get('Branch', ['Branch Code']),
+        'BranchName': get('BranchName', ['Branch Name', 'Store Name', 'Store']),
+        'Customer Group': get('Customer Group', ['CustomerGroup']),
+        'Cus_Code': get('Cus_Code', ['Customer Code']),
+        'Cus_Name': get('Cus_Name', ['Customer Name']),
+        'Brand': get('Brand'),
+        'Item_Group': get('Item_Group', ['Item Group']),
+        'Item No.': get('Item No.', ['Item No', 'ItemCode']),
+        'Item/Service Description': get('Item/Service Description', ['Item Description', 'Description']),
+        'ProdDesc': get('ProdDesc', ['Prod Desc']),
+        'CharDesc': get('CharDesc', ['Char Desc']),
+        'Capacity': get('Capacity'),
+        'Specification': get('Specification'),
+        'EOL': get('EOL'),
+        'Quantity': toNum(get('Quantity', ['Qty'])),
+        'Taxable Value': toNum(get('Taxable Value', ['TaxableValue'])),
+        'Total Value': toNum(get('Total Value', ['TotalValue', 'Sales Value'])),
+        'Type': get('Type'),
+        'Sales Employee Name': get('Sales Employee Name', ['Sales Employee', 'Employee'])
       };
     }
 
     function buildFranchiseIndex(rawList) {
       franchiseMap = new Map();
-
       rawList.forEach((raw) => {
         const obj = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? { ...raw } : { 'FRANCHISES/STORE NAME': String(raw ?? '') };
         const storeName = pickStoreKey(obj);
         if (!storeName) return;
-
         const key = normKey(storeName);
         if (franchiseMap.has(key)) return;
-
         franchiseMap.set(key, {
           ...obj,
-          'FRANCHISES/STORE NAME': obj['FRANCHISES/STORE NAME'] ?? storeName,
-          Zone: findValueByPatterns(obj, ['BRANCH', 'Zone', 'Region']),
-          RetailManager: findValueByPatterns(obj, ['Retail . Manager', 'Retail. Manager', 'Retail Manager', 'Retail_Manager']),
-          StoreManager: findValueByPatterns(obj, ['STORE MANAGER / FRANCHISES OWNER', 'STORE MANAGER', 'FRANCHISES OWNER', 'Store Manager'])
+          'FRANCHISES/STORE NAME': storeName,
+          Zone: getLooseField(obj, ['BRANCH', 'Zone', 'Region']),
+          RetailManager: getLooseField(obj, ['Retail . Manager', 'Retail. Manager', 'Retail Manager', 'Retail_Manager']),
+          StoreManager: getLooseField(obj, ['STORE MANAGER / FRANCHISES OWNER', 'STORE MANAGER', 'FRANCHISES OWNER', 'Store Manager'])
         });
       });
     }
@@ -555,9 +590,9 @@
     function getFilterFieldValue(row, cfg) {
       if (cfg.source === 'relation') {
         const linked = getLinkedFranchise(row.BranchName);
-        return String(linked?.[cfg.field] ?? '').trim();
+        return cleanOpt(linked?.[cfg.field] ?? '');
       }
-      return String(row[cfg.field] ?? '').trim();
+      return cleanOpt(row[cfg.field] ?? '');
     }
 
     function initMultiSelects() {
@@ -618,8 +653,9 @@
         list.addEventListener('change', (e) => {
           const cb = e.target.closest('input[type="checkbox"]');
           if (!cb) return;
-          if (cb.checked) cfg.selected.add(cb.value);
-          else cfg.selected.delete(cb.value);
+          const val = cb.dataset.val;
+          if (cb.checked) cfg.selected.add(val);
+          else cfg.selected.delete(val);
           syncCascadingFilters();
           renderMultiOptions(key);
           render();
@@ -637,13 +673,34 @@
       const cfg = multiFilters[key];
       const host = document.getElementById(cfg.containerId);
       const q = host.querySelector('.ms-search').value.trim().toLowerCase();
-      const filtered = cfg.options.filter(v => v.toLowerCase().includes(q));
-      host.querySelector('.ms-list').innerHTML = filtered.map(v => `
-        <label class="ms-item">
-          <input type="checkbox" value="${esc(v)}" ${cfg.selected.has(v) ? 'checked' : ''} />
-          <span>${esc(v)}</span>
-        </label>
-      `).join('') || `<div class="meta-line" style="padding:8px">No matches</div>`;
+      const filtered = (cfg.options || []).map(cleanOpt).filter(v => v && v.toLowerCase().includes(q));
+      const listEl = host.querySelector('.ms-list');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="meta-line" style="padding:8px">No matches</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      filtered.forEach(v => {
+        const checked = [...cfg.selected].some(s => normKey(s) === normKey(v));
+        const lbl = document.createElement('label');
+        lbl.className = 'ms-item' + (checked ? ' is-checked' : '');
+        lbl.title = v;
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.dataset.val = v;
+        cb.checked = checked;
+
+        const span = document.createElement('span');
+        span.className = 'ms-opt-text';
+        span.textContent = v;
+
+        lbl.append(cb, span);
+        frag.appendChild(lbl);
+      });
+      listEl.replaceChildren(frag);
     }
 
     function updateMultiButton(key) {
@@ -668,9 +725,7 @@
 
     function getRowSearchHaystack(r) {
       const linked = getLinkedFranchise(r.BranchName);
-      const linkedText = linked
-        ? [linked.Zone, linked.RetailManager, linked.StoreManager, ...Object.values(linked)].join(' ')
-        : '';
+      const linkedText = linked ? [linked.Zone, linked.RetailManager, linked.StoreManager, ...Object.values(linked)].join(' ') : '';
       return (ALL_HEADERS.map(h => r[h]).join(' ') + ' ' + linkedText).toLowerCase();
     }
 
@@ -690,13 +745,21 @@
         const scopedRows = baseRows.filter(r => {
           return Object.entries(multiFilters).every(([otherKey, otherCfg]) => {
             if (otherKey === key || otherCfg.selected.size === 0) return true;
-            return otherCfg.selected.has(getFilterFieldValue(r, otherCfg));
+            const rowVal = normKey(getFilterFieldValue(r, otherCfg));
+            return [...otherCfg.selected].some(s => normKey(s) === rowVal);
           });
         });
 
-        const vals = [...new Set(scopedRows.map(r => getFilterFieldValue(r, cfg)).filter(Boolean))].sort();
+        const seen = new Map();
+        scopedRows.forEach(r => {
+          const rawVal = getFilterFieldValue(r, cfg);
+          const k = normKey(rawVal);
+          if (k && !seen.has(k)) seen.set(k, rawVal);
+        });
+        const vals = [...seen.values()].sort((a, b) => a.localeCompare(b));
+
         cfg.options = vals;
-        cfg.selected = new Set([...cfg.selected].filter(v => vals.includes(v)));
+        cfg.selected = new Set([...cfg.selected].filter(v => seen.has(normKey(v))));
         updateMultiButton(key);
 
         const openMenu = document.querySelector(`.ms[data-ms="${key}"].open`);
@@ -732,7 +795,10 @@
         if (from && r.InvDate < from) return false;
         if (to && r.InvDate > to) return false;
         for (const cfg of Object.values(multiFilters)) {
-          if (cfg.selected.size && !cfg.selected.has(getFilterFieldValue(r, cfg))) return false;
+          if (cfg.selected.size) {
+            const rowVal = normKey(getFilterFieldValue(r, cfg));
+            if (![...cfg.selected].some(s => normKey(s) === rowVal)) return false;
+          }
         }
         if (q && !getRowSearchHaystack(r).includes(q)) return false;
         return true;
@@ -752,54 +818,30 @@
       if (charts.trend) charts.trend.destroy();
       const ctx = document.getElementById('trendChart').getContext('2d');
       const grad = ctx.createLinearGradient(0, 0, 0, 240);
-      grad.addColorStop(0, 'rgba(37, 99, 235, 0.22)');
-      grad.addColorStop(1, 'rgba(37, 99, 235, 0.01)');
+      grad.addColorStop(0, 'rgba(79, 70, 229, 0.28)');
+      grad.addColorStop(1, 'rgba(6, 182, 212, 0.02)');
 
       charts.trend = new Chart(ctx, {
         type: 'line',
-        data: {
-          labels,
-          datasets: [{
-            data,
-            borderColor: '#2563eb',
-            backgroundColor: grad,
-            fill: true,
-            tension: 0.25,
-            borderWidth: 2,
-            pointRadius: 2.5,
-            pointHoverRadius: 5
-          }]
-        },
+        data: { labels, datasets: [{ data, borderColor: '#4f46e5', backgroundColor: grad, fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 2.5, pointHoverRadius: 5, pointBackgroundColor: '#0284c7' }] },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, font: { size: 10 } } },
-            y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
+            y: { grid: { color: '#eef2ff' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
           }
         }
       });
     }
 
-    function upsertBarChart(id, labels, data) {
+    function upsertBarChart(id, labels, data, palette) {
       if (charts[id]) charts[id].destroy();
+      const colors = labels.map((_, i) => palette[i % palette.length]);
       charts[id] = new Chart(document.getElementById(id), {
         type: 'bar',
-        data: {
-          labels,
-          datasets: [{
-            data,
-            backgroundColor: '#3b82f6',
-            hoverBackgroundColor: '#2563eb',
-            borderRadius: 6,
-            maxBarThickness: 36
-          }]
-        },
+        data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 7, maxBarThickness: 38 }] },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false }, ticks: { maxRotation: 40, minRotation: 30, font: { size: 10 } } },
             y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => fmtNum(v), font: { size: 11 } } }
@@ -834,12 +876,7 @@
         { key: 'rel:StoreManager', label: 'STORE MANAGER', align: 'left' }
       ];
       return [
-        ...ALL_HEADERS.map(h => ({
-          key: h,
-          label: h.toUpperCase(),
-          align: NUMERIC_KEYS.has(h) ? 'right' : 'left',
-          currency: CURRENCY_KEYS.has(h)
-        })),
+        ...ALL_HEADERS.map(h => ({ key: h, label: h.toUpperCase(), align: NUMERIC_KEYS.has(h) ? 'right' : 'left', currency: CURRENCY_KEYS.has(h) })),
         ...relCols
       ];
     }
@@ -858,11 +895,8 @@
       document.querySelectorAll('#thead th').forEach(th => {
         th.addEventListener('click', () => {
           const key = th.dataset.key;
-          if (sortState.key === key) {
-            sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
-          } else {
-            sortState = { key, dir: NUMERIC_KEYS.has(key) ? 'desc' : 'asc' };
-          }
+          if (sortState.key === key) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+          else sortState = { key, dir: NUMERIC_KEYS.has(key) ? 'desc' : 'asc' };
           renderTable(currentFiltered);
         });
       });
@@ -900,10 +934,10 @@
       upsertTrendChart(trend.map(x => x[0]), trend.map(x => x[1]));
 
       const byStore = sumBy(currentFiltered, 'BranchName').slice(0, 10);
-      upsertBarChart('branchChart', byStore.map(x => x[0]), byStore.map(x => x[1]));
+      upsertBarChart('branchChart', byStore.map(x => x[0]), byStore.map(x => x[1]), ['#0284c7', '#0ea5e9', '#0d9488', '#14b8a6', '#4f46e5', '#6366f1']);
 
       const byBrand = sumBy(currentFiltered, 'Brand').slice(0, 8);
-      upsertBarChart('brandChart', byBrand.map(x => x[0]), byBrand.map(x => x[1]));
+      upsertBarChart('brandChart', byBrand.map(x => x[0]), byBrand.map(x => x[1]), ['#e11d48', '#f43f5e', '#d97706', '#f59e0b', '#7c3aed', '#8b5cf6', '#0d9488', '#0284c7']);
 
       renderTable(currentFiltered);
     }
@@ -942,9 +976,7 @@
         fetch(FRANCHISE_API_URL, { cache: 'no-store' })
       ]);
 
-      if (salesRes.status !== 'fulfilled' || !salesRes.value.ok) {
-        throw new Error('Failed to load Sales API');
-      }
+      if (salesRes.status !== 'fulfilled' || !salesRes.value.ok) throw new Error('Failed to load Sales API');
       const salesData = await salesRes.value.json();
       if (salesData && salesData.ok === false) throw new Error(salesData.error || 'Sales API returned ok:false');
       allRows = extractRows(salesData).map(normalizeRow);
@@ -952,11 +984,12 @@
       let franchiseMsg = 'Franchise API synced';
       if (franchiseRes.status === 'fulfilled' && franchiseRes.value.ok) {
         try {
-          const franchiseData = await franchiseRes.value.json();
+          const text = await franchiseRes.value.text();
+          const franchiseData = JSON.parse(text);
           buildFranchiseIndex(extractRows(franchiseData));
           franchiseMsg = `${franchiseMap.size} stores linked`;
         } catch (e) {
-          franchiseMsg = 'Franchise parse warning';
+          franchiseMsg = 'Franchise auth/CORS block (HTML response)';
         }
       } else {
         franchiseMsg = 'Franchise API unavailable (CORS/network)';
@@ -966,49 +999,30 @@
       render();
 
       const ts = salesData.updatedAt ? new Date(salesData.updatedAt).toLocaleTimeString() : new Date().toLocaleTimeString();
-      document.getElementById('status').textContent = `Live synced at ${ts} • ${franchiseMsg}`;
+      document.getElementById('status').textContent = `Live synced at ${ts} • ${allRows.length} rows • ${franchiseMsg}`;
     }
 
     initMultiSelects();
 
     ['fromDate', 'toDate'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => {
-        syncCascadingFilters();
-        render();
-      });
+      document.getElementById(id).addEventListener('change', () => { syncCascadingFilters(); render(); });
     });
 
-    document.getElementById('applyBtn').addEventListener('click', () => {
-      syncCascadingFilters();
-      render();
-    });
+    document.getElementById('applyBtn').addEventListener('click', () => { syncCascadingFilters(); render(); });
     document.getElementById('resetBtn').addEventListener('click', () => {
       ['fromDate', 'toDate', 'searchBox'].forEach(id => { document.getElementById(id).value = ''; });
-      Object.keys(multiFilters).forEach(key => {
-        multiFilters[key].selected.clear();
-        updateMultiButton(key);
-      });
+      Object.keys(multiFilters).forEach(key => { multiFilters[key].selected.clear(); updateMultiButton(key); });
       syncCascadingFilters();
       render();
     });
-    document.getElementById('searchBox').addEventListener('input', () => {
-      syncCascadingFilters();
-      render();
-    });
-    document.getElementById('toggleColsBtn').addEventListener('click', () => {
-      showAllCols = !showAllCols;
-      renderTable(currentFiltered);
-    });
+    document.getElementById('searchBox').addEventListener('input', () => { syncCascadingFilters(); render(); });
+    document.getElementById('toggleColsBtn').addEventListener('click', () => { showAllCols = !showAllCols; renderTable(currentFiltered); });
     document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
     document.getElementById('refreshBtn').addEventListener('click', () => loadData().catch(err => alert(err.message)));
 
-    setInterval(() => {
-      if (document.getElementById('autoSync').checked) loadData().catch(() => {});
-    }, 120000);
+    setInterval(() => { if (document.getElementById('autoSync').checked) loadData().catch(() => {}); }, 120000);
 
-    loadData().catch(err => {
-      document.getElementById('status').textContent = 'Error: ' + err.message;
-    });
+    loadData().catch(err => { document.getElementById('status').textContent = 'Error: ' + err.message; });
   </script>
 </body>
 </html>
